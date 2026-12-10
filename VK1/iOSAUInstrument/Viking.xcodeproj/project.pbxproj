@@ -1,0 +1,1254 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		080438EC1BC49FCC00DD6D3C /* DSPKernel.mm in Sources */ = {isa = PBXBuildFile; fileRef = 080438D81BC49F9300DD6D3C /* DSPKernel.mm */; };
+		080438ED1BC49FD200DD6D3C /* VikingAU.mm in Sources */ = {isa = PBXBuildFile; fileRef = 080438DA1BC49F9300DD6D3C /* VikingAU.mm */; };
+		080438EE1BC49FD900DD6D3C /* VikingAU.h in Headers */ = {isa = PBXBuildFile; fileRef = 080438D91BC49F9300DD6D3C /* VikingAU.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		080438EF1BC49FDE00DD6D3C /* VikingFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = 080438DB1BC49F9300DD6D3C /* VikingFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		080438F01BC49FE700DD6D3C /* VikingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080438DC1BC49F9300DD6D3C /* VikingViewController.swift */; };
+		080438FB1BC4A0E000DD6D3C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080438F21BC4A0E000DD6D3C /* AppDelegate.swift */; };
+		080438FC1BC4A0E000DD6D3C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 080438F31BC4A0E000DD6D3C /* Assets.xcassets */; };
+		080438FD1BC4A0E000DD6D3C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 080438F51BC4A0E000DD6D3C /* LaunchScreen.storyboard */; };
+		080439001BC4A0E000DD6D3C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080438FA1BC4A0E000DD6D3C /* ViewController.swift */; };
+		080439071BC4A19B00DD6D3C /* VikingAppEx.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080439041BC4A19B00DD6D3C /* VikingAppEx.swift */; };
+		0804391E1BC77B6F00DD6D3C /* CircularSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0804391D1BC77B6F00DD6D3C /* CircularSlider.swift */; };
+		080439211BC8883900DD6D3C /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0804391F1BC8883900DD6D3C /* MainInterface.storyboard */; };
+		081D9F271BF6EEAD00001B03 /* outputs.h in Headers */ = {isa = PBXBuildFile; fileRef = 081D9F251BF6EEAD00001B03 /* outputs.h */; };
+		081D9F281BF6EEAD00001B03 /* properties.h in Headers */ = {isa = PBXBuildFile; fileRef = 081D9F261BF6EEAD00001B03 /* properties.h */; };
+		0846B34A1BD846E200E0A540 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0846B3481BD846E200E0A540 /* Main.storyboard */; };
+		0846B34E1BD847AF00E0A540 /* UserManualViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0846B34D1BD847AF00E0A540 /* UserManualViewController.swift */; };
+		0846B3501BD848CC00E0A540 /* VikingUserManual.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 0846B34F1BD848CC00E0A540 /* VikingUserManual.pdf */; };
+		084E3B951C3C769F0073509C /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 084E3B941C3C769F0073509C /* FilterView.swift */; };
+		084E3B9F1C4456B40073509C /* circular.h in Headers */ = {isa = PBXBuildFile; fileRef = 084E3B9B1C4456B40073509C /* circular.h */; };
+		085ED4321C654F8C00B3AFE6 /* gate_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED4251C654F8C00B3AFE6 /* gate_menu.storyboard */; };
+		085ED4331C654F8C00B3AFE6 /* hp_poles_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED4261C654F8C00B3AFE6 /* hp_poles_menu.storyboard */; };
+		085ED4341C654F8C00B3AFE6 /* kb_mode_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED4271C654F8C00B3AFE6 /* kb_mode_menu.storyboard */; };
+		085ED4351C654F8C00B3AFE6 /* lfo_sync_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED4281C654F8C00B3AFE6 /* lfo_sync_menu.storyboard */; };
+		085ED4361C654F8C00B3AFE6 /* lp_poles_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED4291C654F8C00B3AFE6 /* lp_poles_menu.storyboard */; };
+		085ED4371C654F8C00B3AFE6 /* mode_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED42A1C654F8C00B3AFE6 /* mode_menu.storyboard */; };
+		085ED4381C654F8C00B3AFE6 /* mw_destination_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED42B1C654F8C00B3AFE6 /* mw_destination_menu.storyboard */; };
+		085ED4391C654F8C00B3AFE6 /* mw_shaping_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED42C1C654F8C00B3AFE6 /* mw_shaping_menu.storyboard */; };
+		085ED43A1C654F8C00B3AFE6 /* mw_source_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED42D1C654F8C00B3AFE6 /* mw_source_menu.storyboard */; };
+		085ED43B1C654F8C00B3AFE6 /* noise_circuit_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED42E1C654F8C00B3AFE6 /* noise_circuit_menu.storyboard */; };
+		085ED43C1C654F8C00B3AFE6 /* on_destination_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED42F1C654F8C00B3AFE6 /* on_destination_menu.storyboard */; };
+		085ED43D1C654F8C00B3AFE6 /* on_shaping_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED4301C654F8C00B3AFE6 /* on_shaping_menu.storyboard */; };
+		085ED43E1C654F8C00B3AFE6 /* on_source_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 085ED4311C654F8C00B3AFE6 /* on_source_menu.storyboard */; };
+		085EF4161C692CF300CC0BD4 /* dsp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 085EF4141C692CF300CC0BD4 /* dsp.cpp */; };
+		085EF4171C692CF300CC0BD4 /* dsp.h in Headers */ = {isa = PBXBuildFile; fileRef = 085EF4151C692CF300CC0BD4 /* dsp.h */; };
+		08654C2E1C0E74DC000A2ACF /* DropdownBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08654C2D1C0E74DC000A2ACF /* DropdownBox.swift */; };
+		08654C3D1C0F9F60000A2ACF /* MenuTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08654C3C1C0F9F60000A2ACF /* MenuTableViewController.swift */; };
+		087D1F501C6BB5C7001219EC /* filter_circuit_menu.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 087D1F4F1C6BB5C7001219EC /* filter_circuit_menu.storyboard */; };
+		0897A0B42138AC9700153AD6 /* circular.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0897A0B32138AC9700153AD6 /* circular.cpp */; };
+		0897A0B62138ACCE00153AD6 /* oversample.h in Headers */ = {isa = PBXBuildFile; fileRef = 0897A0B52138ACCD00153AD6 /* oversample.h */; };
+		08ECBCF21BCCB0A7007C8EDC /* Blamsoft.png in Resources */ = {isa = PBXBuildFile; fileRef = 08ECBCF01BCCB0A7007C8EDC /* Blamsoft.png */; };
+		08ECBCF71BCF27E9007C8EDC /* LinearSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08ECBCF61BCF27E9007C8EDC /* LinearSlider.swift */; };
+		08ECBCFA1BD01AE2007C8EDC /* VikingLogo.png in Resources */ = {isa = PBXBuildFile; fileRef = 08ECBCF81BD01AE2007C8EDC /* VikingLogo.png */; };
+		08EEE8CE1BE96B0E006417C6 /* JukeboxTypes.h in Headers */ = {isa = PBXBuildFile; fileRef = 08EEE8CD1BE96B0E006417C6 /* JukeboxTypes.h */; };
+		08F50EB91C58405200BCA70A /* Button.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F50EB81C58405200BCA70A /* Button.swift */; };
+		91236D6A1B08F52E00734C5E /* VikingFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 91236D551B08F52D00734C5E /* VikingFramework.framework */; };
+		91236D6B1B08F52E00734C5E /* VikingFramework.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 91236D551B08F52D00734C5E /* VikingFramework.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		91236D811B08F59300734C5E /* VikingAppExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 91236D771B08F59300734C5E /* VikingAppExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		91236D891B08F66200734C5E /* SimplePlayEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91236D871B08F66200734C5E /* SimplePlayEngine.swift */; };
+		91236D8A1B08F66200734C5E /* SimplePlayEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91236D871B08F66200734C5E /* SimplePlayEngine.swift */; };
+		91802C7F1B0408E600B75FE2 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91802C7D1B0408E600B75FE2 /* Main.storyboard */; };
+		91D3DA3B1B027F31008FFFBB /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91D3DA3A1B027F31008FFFBB /* AppDelegate.swift */; };
+		91D3DA3D1B027F31008FFFBB /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91D3DA3C1B027F31008FFFBB /* ViewController.swift */; };
+		91D3DA421B027F31008FFFBB /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 91D3DA411B027F31008FFFBB /* Images.xcassets */; };
+		91D3DA451B027F31008FFFBB /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91D3DA431B027F31008FFFBB /* LaunchScreen.storyboard */; };
+		91E715C41B0AABAB00BD598C /* VikingFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 91236D551B08F52D00734C5E /* VikingFramework.framework */; };
+		927A95A11B1D3FFF007C1F90 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 927A95A01B1D3FFF007C1F90 /* AudioToolbox.framework */; };
+		927A95A31B1D400C007C1F90 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 927A95A21B1D400C007C1F90 /* AVFoundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		91236D681B08F52E00734C5E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 91D3DA0C1B023C03008FFFBB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 91236D541B08F52D00734C5E;
+			remoteInfo = "FilterDemoFramework-iOS";
+		};
+		91236D7F1B08F59300734C5E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 91D3DA0C1B023C03008FFFBB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 91236D761B08F59300734C5E;
+			remoteInfo = "FilterDemoAppExtension-iOS";
+		};
+		9152BF261B0957AC00D8C6A4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 91D3DA0C1B023C03008FFFBB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 91236D541B08F52D00734C5E;
+			remoteInfo = "FilterDemoFramework-iOS";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		91236D6F1B08F52E00734C5E /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				91236D6B1B08F52E00734C5E /* VikingFramework.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91236D851B08F59300734C5E /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				91236D811B08F59300734C5E /* VikingAppExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		080438D61BC49F9300DD6D3C /* BufferedAudioBus.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = BufferedAudioBus.hpp; path = VikingFramework/BufferedAudioBus.hpp; sourceTree = SOURCE_ROOT; };
+		080438D71BC49F9300DD6D3C /* DSPKernel.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = DSPKernel.hpp; path = VikingFramework/DSPKernel.hpp; sourceTree = SOURCE_ROOT; };
+		080438D81BC49F9300DD6D3C /* DSPKernel.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSPKernel.mm; path = VikingFramework/DSPKernel.mm; sourceTree = SOURCE_ROOT; };
+		080438D91BC49F9300DD6D3C /* VikingAU.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VikingAU.h; path = VikingFramework/VikingAU.h; sourceTree = SOURCE_ROOT; };
+		080438DA1BC49F9300DD6D3C /* VikingAU.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = VikingAU.mm; path = VikingFramework/VikingAU.mm; sourceTree = SOURCE_ROOT; };
+		080438DB1BC49F9300DD6D3C /* VikingFramework.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VikingFramework.h; path = VikingFramework/VikingFramework.h; sourceTree = SOURCE_ROOT; };
+		080438DC1BC49F9300DD6D3C /* VikingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = VikingViewController.swift; path = VikingFramework/VikingViewController.swift; sourceTree = SOURCE_ROOT; };
+		080438DD1BC49F9300DD6D3C /* VikingDSPKernel.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = VikingDSPKernel.hpp; path = VikingFramework/VikingDSPKernel.hpp; sourceTree = SOURCE_ROOT; };
+		080438DF1BC49F9300DD6D3C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = VikingFramework/Info.plist; sourceTree = SOURCE_ROOT; };
+		080438E01BC49F9300DD6D3C /* ParameterRamper.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = ParameterRamper.hpp; path = VikingFramework/ParameterRamper.hpp; sourceTree = SOURCE_ROOT; };
+		080438F21BC4A0E000DD6D3C /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = VikingApp/AppDelegate.swift; sourceTree = SOURCE_ROOT; };
+		080438F31BC4A0E000DD6D3C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = VikingApp/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		080438F61BC4A0E000DD6D3C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		080438F91BC4A0E000DD6D3C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = VikingApp/Info.plist; sourceTree = SOURCE_ROOT; };
+		080438FA1BC4A0E000DD6D3C /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ViewController.swift; path = VikingApp/ViewController.swift; sourceTree = SOURCE_ROOT; };
+		080439041BC4A19B00DD6D3C /* VikingAppEx.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = VikingAppEx.swift; path = VikingAppExtension/VikingAppEx.swift; sourceTree = SOURCE_ROOT; };
+		080439051BC4A19B00DD6D3C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = VikingAppExtension/Info.plist; sourceTree = SOURCE_ROOT; };
+		0804391D1BC77B6F00DD6D3C /* CircularSlider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CircularSlider.swift; path = VikingFramework/CircularSlider.swift; sourceTree = SOURCE_ROOT; };
+		080439201BC8883900DD6D3C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = VikingAppExtension/Base.lproj/MainInterface.storyboard; sourceTree = SOURCE_ROOT; };
+		081D9F251BF6EEAD00001B03 /* outputs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = outputs.h; path = VikingFramework/outputs.h; sourceTree = SOURCE_ROOT; };
+		081D9F261BF6EEAD00001B03 /* properties.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = properties.h; path = VikingFramework/properties.h; sourceTree = SOURCE_ROOT; };
+		0846B3491BD846E200E0A540 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = VikingApp/Base.lproj/Main.storyboard; sourceTree = SOURCE_ROOT; };
+		0846B34D1BD847AF00E0A540 /* UserManualViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserManualViewController.swift; path = VikingApp/UserManualViewController.swift; sourceTree = SOURCE_ROOT; };
+		0846B34F1BD848CC00E0A540 /* VikingUserManual.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = VikingUserManual.pdf; path = VikingApp/VikingUserManual.pdf; sourceTree = SOURCE_ROOT; };
+		0846B3511BD84B8500E0A540 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		084E3B941C3C769F0073509C /* FilterView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = FilterView.swift; path = VikingFramework/FilterView.swift; sourceTree = SOURCE_ROOT; };
+		084E3B9B1C4456B40073509C /* circular.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = circular.h; path = VikingFramework/circular.h; sourceTree = SOURCE_ROOT; };
+		085ED4251C654F8C00B3AFE6 /* gate_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = gate_menu.storyboard; path = VikingAppExtension/gate_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED4261C654F8C00B3AFE6 /* hp_poles_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = hp_poles_menu.storyboard; path = VikingAppExtension/hp_poles_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED4271C654F8C00B3AFE6 /* kb_mode_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = kb_mode_menu.storyboard; path = VikingAppExtension/kb_mode_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED4281C654F8C00B3AFE6 /* lfo_sync_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = lfo_sync_menu.storyboard; path = VikingAppExtension/lfo_sync_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED4291C654F8C00B3AFE6 /* lp_poles_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = lp_poles_menu.storyboard; path = VikingAppExtension/lp_poles_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED42A1C654F8C00B3AFE6 /* mode_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = mode_menu.storyboard; path = VikingAppExtension/mode_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED42B1C654F8C00B3AFE6 /* mw_destination_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = mw_destination_menu.storyboard; path = VikingAppExtension/mw_destination_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED42C1C654F8C00B3AFE6 /* mw_shaping_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = mw_shaping_menu.storyboard; path = VikingAppExtension/mw_shaping_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED42D1C654F8C00B3AFE6 /* mw_source_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = mw_source_menu.storyboard; path = VikingAppExtension/mw_source_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED42E1C654F8C00B3AFE6 /* noise_circuit_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = noise_circuit_menu.storyboard; path = VikingAppExtension/noise_circuit_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED42F1C654F8C00B3AFE6 /* on_destination_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = on_destination_menu.storyboard; path = VikingAppExtension/on_destination_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED4301C654F8C00B3AFE6 /* on_shaping_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = on_shaping_menu.storyboard; path = VikingAppExtension/on_shaping_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085ED4311C654F8C00B3AFE6 /* on_source_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = on_source_menu.storyboard; path = VikingAppExtension/on_source_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		085EF4121C692C1B00CC0BD4 /* properties.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = properties.h; path = VikingFramework/properties.h; sourceTree = SOURCE_ROOT; };
+		085EF4141C692CF300CC0BD4 /* dsp.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dsp.cpp; path = VikingFramework/dsp.cpp; sourceTree = SOURCE_ROOT; };
+		085EF4151C692CF300CC0BD4 /* dsp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dsp.h; path = VikingFramework/dsp.h; sourceTree = SOURCE_ROOT; };
+		08654C2D1C0E74DC000A2ACF /* DropdownBox.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DropdownBox.swift; path = VikingFramework/DropdownBox.swift; sourceTree = SOURCE_ROOT; };
+		08654C3C1C0F9F60000A2ACF /* MenuTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MenuTableViewController.swift; path = VikingFramework/MenuTableViewController.swift; sourceTree = SOURCE_ROOT; };
+		087D1F4F1C6BB5C7001219EC /* filter_circuit_menu.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = filter_circuit_menu.storyboard; path = VikingAppExtension/filter_circuit_menu.storyboard; sourceTree = SOURCE_ROOT; };
+		0897A0B32138AC9700153AD6 /* circular.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = circular.cpp; path = VikingFramework/circular.cpp; sourceTree = SOURCE_ROOT; };
+		0897A0B52138ACCD00153AD6 /* oversample.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = oversample.h; path = VikingFramework/oversample.h; sourceTree = SOURCE_ROOT; };
+		08ECBCF11BCCB0A7007C8EDC /* Base */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Base; path = VikingAppExtension/Base.lproj/Blamsoft.png; sourceTree = SOURCE_ROOT; };
+		08ECBCF61BCF27E9007C8EDC /* LinearSlider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = LinearSlider.swift; path = VikingFramework/LinearSlider.swift; sourceTree = SOURCE_ROOT; };
+		08ECBCF91BD01AE2007C8EDC /* Base */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Base; path = VikingAppExtension/Base.lproj/VikingLogo.png; sourceTree = SOURCE_ROOT; };
+		08EEE8CD1BE96B0E006417C6 /* JukeboxTypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = JukeboxTypes.h; path = VikingFramework/JukeboxTypes.h; sourceTree = SOURCE_ROOT; };
+		08F50EB81C58405200BCA70A /* Button.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Button.swift; path = VikingFramework/Button.swift; sourceTree = SOURCE_ROOT; };
+		3E8E032C1B16387D0011624B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		91236D0D1B08F42B00734C5E /* VikingApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VikingApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		91236D551B08F52D00734C5E /* VikingFramework.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = VikingFramework.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		91236D771B08F59300734C5E /* VikingAppExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VikingAppExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		91236D871B08F66200734C5E /* SimplePlayEngine.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SimplePlayEngine.swift; sourceTree = "<group>"; };
+		9152BF291B0958E100D8C6A4 /* CoreAudioKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudioKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS9.0.sdk/System/Library/Frameworks/CoreAudioKit.framework; sourceTree = DEVELOPER_DIR; };
+		91802C7E1B0408E600B75FE2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		91D3DA381B027F31008FFFBB /* AUv3Host.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AUv3Host.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		91D3DA3A1B027F31008FFFBB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		91D3DA3C1B027F31008FFFBB /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		91D3DA411B027F31008FFFBB /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		91D3DA441B027F31008FFFBB /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		927A95A01B1D3FFF007C1F90 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS9.0.sdk/System/Library/Frameworks/AudioToolbox.framework; sourceTree = DEVELOPER_DIR; };
+		927A95A21B1D400C007C1F90 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS9.0.sdk/System/Library/Frameworks/AVFoundation.framework; sourceTree = DEVELOPER_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		91236D0A1B08F42B00734C5E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91236D6A1B08F52E00734C5E /* VikingFramework.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91236D511B08F52D00734C5E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				927A95A31B1D400C007C1F90 /* AVFoundation.framework in Frameworks */,
+				927A95A11B1D3FFF007C1F90 /* AudioToolbox.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91236D741B08F59300734C5E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91E715C41B0AABAB00BD598C /* VikingFramework.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91D3DA351B027F31008FFFBB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		91236D0E1B08F42B00734C5E /* VikingApp */ = {
+			isa = PBXGroup;
+			children = (
+				080438F21BC4A0E000DD6D3C /* AppDelegate.swift */,
+				080438F31BC4A0E000DD6D3C /* Assets.xcassets */,
+				080438F51BC4A0E000DD6D3C /* LaunchScreen.storyboard */,
+				080438F91BC4A0E000DD6D3C /* Info.plist */,
+				0846B3481BD846E200E0A540 /* Main.storyboard */,
+				080438FA1BC4A0E000DD6D3C /* ViewController.swift */,
+				0846B34D1BD847AF00E0A540 /* UserManualViewController.swift */,
+				0846B34F1BD848CC00E0A540 /* VikingUserManual.pdf */,
+			);
+			name = VikingApp;
+			path = FilterDemoApp;
+			sourceTree = "<group>";
+		};
+		91236D561B08F52D00734C5E /* VikingFramework */ = {
+			isa = PBXGroup;
+			children = (
+				08EEE8CD1BE96B0E006417C6 /* JukeboxTypes.h */,
+				081D9F261BF6EEAD00001B03 /* properties.h */,
+				081D9F251BF6EEAD00001B03 /* outputs.h */,
+				080438D61BC49F9300DD6D3C /* BufferedAudioBus.hpp */,
+				080438D71BC49F9300DD6D3C /* DSPKernel.hpp */,
+				080438D81BC49F9300DD6D3C /* DSPKernel.mm */,
+				080438D91BC49F9300DD6D3C /* VikingAU.h */,
+				080438DA1BC49F9300DD6D3C /* VikingAU.mm */,
+				080438DB1BC49F9300DD6D3C /* VikingFramework.h */,
+				080438E01BC49F9300DD6D3C /* ParameterRamper.hpp */,
+				080438DD1BC49F9300DD6D3C /* VikingDSPKernel.hpp */,
+				085EF4151C692CF300CC0BD4 /* dsp.h */,
+				085EF4141C692CF300CC0BD4 /* dsp.cpp */,
+				085EF4121C692C1B00CC0BD4 /* properties.h */,
+				084E3B9B1C4456B40073509C /* circular.h */,
+				0897A0B32138AC9700153AD6 /* circular.cpp */,
+				0897A0B52138ACCD00153AD6 /* oversample.h */,
+				080438DF1BC49F9300DD6D3C /* Info.plist */,
+				080438DC1BC49F9300DD6D3C /* VikingViewController.swift */,
+				08654C3C1C0F9F60000A2ACF /* MenuTableViewController.swift */,
+				084E3B941C3C769F0073509C /* FilterView.swift */,
+				08ECBCF61BCF27E9007C8EDC /* LinearSlider.swift */,
+				0804391D1BC77B6F00DD6D3C /* CircularSlider.swift */,
+				08654C2D1C0E74DC000A2ACF /* DropdownBox.swift */,
+				08F50EB81C58405200BCA70A /* Button.swift */,
+			);
+			name = VikingFramework;
+			path = FilterDemoFramework;
+			sourceTree = "<group>";
+		};
+		91236D781B08F59300734C5E /* VikingAppExtension */ = {
+			isa = PBXGroup;
+			children = (
+				08ECBCF81BD01AE2007C8EDC /* VikingLogo.png */,
+				08ECBCF01BCCB0A7007C8EDC /* Blamsoft.png */,
+				0804391F1BC8883900DD6D3C /* MainInterface.storyboard */,
+				087D1F4F1C6BB5C7001219EC /* filter_circuit_menu.storyboard */,
+				085ED4251C654F8C00B3AFE6 /* gate_menu.storyboard */,
+				085ED4261C654F8C00B3AFE6 /* hp_poles_menu.storyboard */,
+				085ED4271C654F8C00B3AFE6 /* kb_mode_menu.storyboard */,
+				085ED4281C654F8C00B3AFE6 /* lfo_sync_menu.storyboard */,
+				085ED4291C654F8C00B3AFE6 /* lp_poles_menu.storyboard */,
+				085ED42A1C654F8C00B3AFE6 /* mode_menu.storyboard */,
+				085ED42B1C654F8C00B3AFE6 /* mw_destination_menu.storyboard */,
+				085ED42C1C654F8C00B3AFE6 /* mw_shaping_menu.storyboard */,
+				085ED42D1C654F8C00B3AFE6 /* mw_source_menu.storyboard */,
+				085ED42E1C654F8C00B3AFE6 /* noise_circuit_menu.storyboard */,
+				085ED42F1C654F8C00B3AFE6 /* on_destination_menu.storyboard */,
+				085ED4301C654F8C00B3AFE6 /* on_shaping_menu.storyboard */,
+				085ED4311C654F8C00B3AFE6 /* on_source_menu.storyboard */,
+				080439041BC4A19B00DD6D3C /* VikingAppEx.swift */,
+				080439051BC4A19B00DD6D3C /* Info.plist */,
+			);
+			name = VikingAppExtension;
+			path = FilterDemoAppExtension;
+			sourceTree = "<group>";
+		};
+		91236D861B08F64600734C5E /* SimplePlayEngine */ = {
+			isa = PBXGroup;
+			children = (
+				91236D871B08F66200734C5E /* SimplePlayEngine.swift */,
+			);
+			name = SimplePlayEngine;
+			path = Utility;
+			sourceTree = SOURCE_ROOT;
+		};
+		9152BF2B1B0958E500D8C6A4 /* Frameworks and Libraries */ = {
+			isa = PBXGroup;
+			children = (
+				927A95A21B1D400C007C1F90 /* AVFoundation.framework */,
+				927A95A01B1D3FFF007C1F90 /* AudioToolbox.framework */,
+				9152BF291B0958E100D8C6A4 /* CoreAudioKit.framework */,
+			);
+			name = "Frameworks and Libraries";
+			sourceTree = "<group>";
+		};
+		91D3DA0B1B023C03008FFFBB = {
+			isa = PBXGroup;
+			children = (
+				3E8E032C1B16387D0011624B /* README.md */,
+				91236D861B08F64600734C5E /* SimplePlayEngine */,
+				91D3DA391B027F31008FFFBB /* AUv3Host */,
+				91236D0E1B08F42B00734C5E /* VikingApp */,
+				91236D561B08F52D00734C5E /* VikingFramework */,
+				91236D781B08F59300734C5E /* VikingAppExtension */,
+				9152BF2B1B0958E500D8C6A4 /* Frameworks and Libraries */,
+				91D3DA171B023C1E008FFFBB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		91D3DA171B023C1E008FFFBB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				91D3DA381B027F31008FFFBB /* AUv3Host.app */,
+				91236D0D1B08F42B00734C5E /* VikingApp.app */,
+				91236D551B08F52D00734C5E /* VikingFramework.framework */,
+				91236D771B08F59300734C5E /* VikingAppExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		91D3DA391B027F31008FFFBB /* AUv3Host */ = {
+			isa = PBXGroup;
+			children = (
+				91802C7D1B0408E600B75FE2 /* Main.storyboard */,
+				91D3DA3A1B027F31008FFFBB /* AppDelegate.swift */,
+				91D3DA3C1B027F31008FFFBB /* ViewController.swift */,
+				91D3DA411B027F31008FFFBB /* Images.xcassets */,
+				91D3DA431B027F31008FFFBB /* LaunchScreen.storyboard */,
+				0846B3511BD84B8500E0A540 /* Info.plist */,
+			);
+			path = AUv3Host;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		91236D521B08F52D00734C5E /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0897A0B62138ACCE00153AD6 /* oversample.h in Headers */,
+				08EEE8CE1BE96B0E006417C6 /* JukeboxTypes.h in Headers */,
+				080438EF1BC49FDE00DD6D3C /* VikingFramework.h in Headers */,
+				081D9F271BF6EEAD00001B03 /* outputs.h in Headers */,
+				085EF4171C692CF300CC0BD4 /* dsp.h in Headers */,
+				080438EE1BC49FD900DD6D3C /* VikingAU.h in Headers */,
+				084E3B9F1C4456B40073509C /* circular.h in Headers */,
+				081D9F281BF6EEAD00001B03 /* properties.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		91236D0C1B08F42B00734C5E /* VikingApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91236D271B08F42B00734C5E /* Build configuration list for PBXNativeTarget "VikingApp" */;
+			buildPhases = (
+				91236D091B08F42B00734C5E /* Sources */,
+				91236D0A1B08F42B00734C5E /* Frameworks */,
+				91236D0B1B08F42B00734C5E /* Resources */,
+				91236D6F1B08F52E00734C5E /* Embed Frameworks */,
+				91236D851B08F59300734C5E /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				91236D691B08F52E00734C5E /* PBXTargetDependency */,
+				91236D801B08F59300734C5E /* PBXTargetDependency */,
+			);
+			name = VikingApp;
+			productName = "FilterDemoApp-iOS";
+			productReference = 91236D0D1B08F42B00734C5E /* VikingApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		91236D541B08F52D00734C5E /* VikingFramework */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91236D6C1B08F52E00734C5E /* Build configuration list for PBXNativeTarget "VikingFramework" */;
+			buildPhases = (
+				91236D501B08F52D00734C5E /* Sources */,
+				91236D511B08F52D00734C5E /* Frameworks */,
+				91236D521B08F52D00734C5E /* Headers */,
+				91236D531B08F52D00734C5E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VikingFramework;
+			productName = "FilterDemoFramework-iOS";
+			productReference = 91236D551B08F52D00734C5E /* VikingFramework.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		91236D761B08F59300734C5E /* VikingAppExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91236D821B08F59300734C5E /* Build configuration list for PBXNativeTarget "VikingAppExtension" */;
+			buildPhases = (
+				91236D731B08F59300734C5E /* Sources */,
+				91236D741B08F59300734C5E /* Frameworks */,
+				91236D751B08F59300734C5E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9152BF271B0957AC00D8C6A4 /* PBXTargetDependency */,
+			);
+			name = VikingAppExtension;
+			productName = "FilterDemoAppExtension-iOS";
+			productReference = 91236D771B08F59300734C5E /* VikingAppExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		91D3DA371B027F31008FFFBB /* AUv3Host */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91D3DA521B027F32008FFFBB /* Build configuration list for PBXNativeTarget "AUv3Host" */;
+			buildPhases = (
+				91D3DA341B027F31008FFFBB /* Sources */,
+				91D3DA351B027F31008FFFBB /* Frameworks */,
+				91D3DA361B027F31008FFFBB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AUv3Host;
+			productName = "SwiftAUHost-iOS";
+			productReference = 91D3DA381B027F31008FFFBB /* AUv3Host.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		91D3DA0C1B023C03008FFFBB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1200;
+				TargetAttributes = {
+					91236D0C1B08F42B00734C5E = {
+						CreatedOnToolsVersion = 7.0;
+						LastSwiftMigration = 1200;
+					};
+					91236D541B08F52D00734C5E = {
+						CreatedOnToolsVersion = 7.0;
+						LastSwiftMigration = 1200;
+					};
+					91236D761B08F59300734C5E = {
+						CreatedOnToolsVersion = 7.0;
+						LastSwiftMigration = 1200;
+					};
+					91D3DA371B027F31008FFFBB = {
+						CreatedOnToolsVersion = 7.0;
+						LastSwiftMigration = 1010;
+					};
+				};
+			};
+			buildConfigurationList = 91D3DA0F1B023C03008FFFBB /* Build configuration list for PBXProject "Viking" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 91D3DA0B1B023C03008FFFBB;
+			productRefGroup = 91D3DA171B023C1E008FFFBB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				91236D0C1B08F42B00734C5E /* VikingApp */,
+				91236D761B08F59300734C5E /* VikingAppExtension */,
+				91236D541B08F52D00734C5E /* VikingFramework */,
+				91D3DA371B027F31008FFFBB /* AUv3Host */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		91236D0B1B08F42B00734C5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0846B34A1BD846E200E0A540 /* Main.storyboard in Resources */,
+				080438FD1BC4A0E000DD6D3C /* LaunchScreen.storyboard in Resources */,
+				080438FC1BC4A0E000DD6D3C /* Assets.xcassets in Resources */,
+				0846B3501BD848CC00E0A540 /* VikingUserManual.pdf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91236D531B08F52D00734C5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91236D751B08F59300734C5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				085ED43A1C654F8C00B3AFE6 /* mw_source_menu.storyboard in Resources */,
+				085ED4371C654F8C00B3AFE6 /* mode_menu.storyboard in Resources */,
+				085ED4351C654F8C00B3AFE6 /* lfo_sync_menu.storyboard in Resources */,
+				085ED4361C654F8C00B3AFE6 /* lp_poles_menu.storyboard in Resources */,
+				085ED43C1C654F8C00B3AFE6 /* on_destination_menu.storyboard in Resources */,
+				085ED4381C654F8C00B3AFE6 /* mw_destination_menu.storyboard in Resources */,
+				085ED4321C654F8C00B3AFE6 /* gate_menu.storyboard in Resources */,
+				085ED43E1C654F8C00B3AFE6 /* on_source_menu.storyboard in Resources */,
+				085ED4331C654F8C00B3AFE6 /* hp_poles_menu.storyboard in Resources */,
+				08ECBCFA1BD01AE2007C8EDC /* VikingLogo.png in Resources */,
+				087D1F501C6BB5C7001219EC /* filter_circuit_menu.storyboard in Resources */,
+				080439211BC8883900DD6D3C /* MainInterface.storyboard in Resources */,
+				08ECBCF21BCCB0A7007C8EDC /* Blamsoft.png in Resources */,
+				085ED43D1C654F8C00B3AFE6 /* on_shaping_menu.storyboard in Resources */,
+				085ED4341C654F8C00B3AFE6 /* kb_mode_menu.storyboard in Resources */,
+				085ED4391C654F8C00B3AFE6 /* mw_shaping_menu.storyboard in Resources */,
+				085ED43B1C654F8C00B3AFE6 /* noise_circuit_menu.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91D3DA361B027F31008FFFBB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91802C7F1B0408E600B75FE2 /* Main.storyboard in Resources */,
+				91D3DA451B027F31008FFFBB /* LaunchScreen.storyboard in Resources */,
+				91D3DA421B027F31008FFFBB /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		91236D091B08F42B00734C5E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				080439001BC4A0E000DD6D3C /* ViewController.swift in Sources */,
+				0846B34E1BD847AF00E0A540 /* UserManualViewController.swift in Sources */,
+				080438FB1BC4A0E000DD6D3C /* AppDelegate.swift in Sources */,
+				91236D8A1B08F66200734C5E /* SimplePlayEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91236D501B08F52D00734C5E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				084E3B951C3C769F0073509C /* FilterView.swift in Sources */,
+				080438ED1BC49FD200DD6D3C /* VikingAU.mm in Sources */,
+				08ECBCF71BCF27E9007C8EDC /* LinearSlider.swift in Sources */,
+				085EF4161C692CF300CC0BD4 /* dsp.cpp in Sources */,
+				080438F01BC49FE700DD6D3C /* VikingViewController.swift in Sources */,
+				0804391E1BC77B6F00DD6D3C /* CircularSlider.swift in Sources */,
+				08F50EB91C58405200BCA70A /* Button.swift in Sources */,
+				0897A0B42138AC9700153AD6 /* circular.cpp in Sources */,
+				08654C2E1C0E74DC000A2ACF /* DropdownBox.swift in Sources */,
+				08654C3D1C0F9F60000A2ACF /* MenuTableViewController.swift in Sources */,
+				080438EC1BC49FCC00DD6D3C /* DSPKernel.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91236D731B08F59300734C5E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				080439071BC4A19B00DD6D3C /* VikingAppEx.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91D3DA341B027F31008FFFBB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91D3DA3D1B027F31008FFFBB /* ViewController.swift in Sources */,
+				91D3DA3B1B027F31008FFFBB /* AppDelegate.swift in Sources */,
+				91236D891B08F66200734C5E /* SimplePlayEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		91236D691B08F52E00734C5E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 91236D541B08F52D00734C5E /* VikingFramework */;
+			targetProxy = 91236D681B08F52E00734C5E /* PBXContainerItemProxy */;
+		};
+		91236D801B08F59300734C5E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 91236D761B08F59300734C5E /* VikingAppExtension */;
+			targetProxy = 91236D7F1B08F59300734C5E /* PBXContainerItemProxy */;
+		};
+		9152BF271B0957AC00D8C6A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 91236D541B08F52D00734C5E /* VikingFramework */;
+			targetProxy = 9152BF261B0957AC00D8C6A4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		080438F51BC4A0E000DD6D3C /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				080438F61BC4A0E000DD6D3C /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			path = ../VikingApp/Base.lproj;
+			sourceTree = "<group>";
+		};
+		0804391F1BC8883900DD6D3C /* MainInterface.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				080439201BC8883900DD6D3C /* Base */,
+			);
+			name = MainInterface.storyboard;
+			sourceTree = "<group>";
+		};
+		0846B3481BD846E200E0A540 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				0846B3491BD846E200E0A540 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		08ECBCF01BCCB0A7007C8EDC /* Blamsoft.png */ = {
+			isa = PBXVariantGroup;
+			children = (
+				08ECBCF11BCCB0A7007C8EDC /* Base */,
+			);
+			name = Blamsoft.png;
+			sourceTree = "<group>";
+		};
+		08ECBCF81BD01AE2007C8EDC /* VikingLogo.png */ = {
+			isa = PBXVariantGroup;
+			children = (
+				08ECBCF91BD01AE2007C8EDC /* Base */,
+			);
+			name = VikingLogo.png;
+			sourceTree = "<group>";
+		};
+		91802C7D1B0408E600B75FE2 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				91802C7E1B0408E600B75FE2 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		91D3DA431B027F31008FFFBB /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				91D3DA441B027F31008FFFBB /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		91236D281B08F42B00734C5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = VikingApp/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.Viking;
+				PRODUCT_NAME = VikingApp;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		91236D291B08F42B00734C5E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = VikingApp/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.Viking;
+				PRODUCT_NAME = VikingApp;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		91236D6D1B08F52E00734C5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = VikingFramework/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.VikingFramework;
+				PRODUCT_NAME = VikingFramework;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = singlefile;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		91236D6E1B08F52E00734C5E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = VikingFramework/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.VikingFramework;
+				PRODUCT_NAME = VikingFramework;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		91236D831B08F59300734C5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = VikingAppExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.Viking.AppExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		91236D841B08F59300734C5E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = VikingAppExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.Viking.AppExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		91D3DA101B023C03008FFFBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				ONLY_ACTIVE_ARCH = YES;
+				TOOLCHAINS = default;
+			};
+			name = Debug;
+		};
+		91D3DA111B023C03008FFFBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				TOOLCHAINS = default;
+			};
+			name = Release;
+		};
+		91D3DA531B027F32008FFFBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = AUv3Host/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.AUv3Host;
+				PRODUCT_NAME = AUv3Host;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		91D3DA541B027F32008FFFBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = AUv3Host/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blamsoft.AUv3Host;
+				PRODUCT_NAME = AUv3Host;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		91236D271B08F42B00734C5E /* Build configuration list for PBXNativeTarget "VikingApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91236D281B08F42B00734C5E /* Debug */,
+				91236D291B08F42B00734C5E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		91236D6C1B08F52E00734C5E /* Build configuration list for PBXNativeTarget "VikingFramework" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91236D6D1B08F52E00734C5E /* Debug */,
+				91236D6E1B08F52E00734C5E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		91236D821B08F59300734C5E /* Build configuration list for PBXNativeTarget "VikingAppExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91236D831B08F59300734C5E /* Debug */,
+				91236D841B08F59300734C5E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		91D3DA0F1B023C03008FFFBB /* Build configuration list for PBXProject "Viking" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91D3DA101B023C03008FFFBB /* Debug */,
+				91D3DA111B023C03008FFFBB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		91D3DA521B027F32008FFFBB /* Build configuration list for PBXNativeTarget "AUv3Host" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91D3DA531B027F32008FFFBB /* Debug */,
+				91D3DA541B027F32008FFFBB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 91D3DA0C1B023C03008FFFBB /* Project object */;
+}

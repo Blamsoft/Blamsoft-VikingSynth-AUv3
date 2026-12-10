@@ -1,0 +1,1377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Viking View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="VikingViewController" customModule="VikingFramework" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="DHZ-vR-XcH"/>
+                        <viewControllerLayoutGuide type="bottom" id="A9h-n9-ce2"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1675"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="zft-7O-yxC" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="170" y="485" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Wave"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="displayWaveform" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc1_wave_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="4ya-hg-n0M"/>
+                                    <action selector="osc1_wave_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="3gf-cp-s8Y"/>
+                                    <action selector="osc1_wave_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="n0r-1z-NhB"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xre-zC-CHd" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="299" y="485" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Wave"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="displayWaveform" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc2_wave_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="O4I-0g-HBX"/>
+                                    <action selector="osc2_wave_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="lug-Dc-zcQ"/>
+                                    <action selector="osc2_wave_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="Z9l-yv-SEt"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6mP-uP-oGz" customClass="LinearSlider" customModule="VikingFramework">
+                                <rect key="frame" x="299" y="381" width="79" height="83"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Octave"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="stepped" value="YES"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="2"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="0"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="5"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc2_octave_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="KHU-z4-tCd"/>
+                                    <action selector="osc2_octave_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="pay-GH-XrZ"/>
+                                    <action selector="osc2_octave_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="xbx-xI-yFb"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kEt-aL-d17" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="412" y="485" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Frequency"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="YES"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="5"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="-7"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="7"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc2_frequency_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="dp8-hh-q1T"/>
+                                    <action selector="osc2_frequency_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="UmB-lP-ITE"/>
+                                    <action selector="osc2_frequency_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="bod-GS-bT6"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="U3u-AW-lbX" customClass="LinearSlider" customModule="VikingFramework">
+                                <rect key="frame" x="564" y="381" width="79" height="83"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Octave"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="stepped" value="YES"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="2"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="0"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="5"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc3_octave_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="Y36-dm-iBH"/>
+                                    <action selector="osc3_octave_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="7HM-6w-Urh"/>
+                                    <action selector="osc3_octave_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="ecN-70-Als"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="u3T-tv-5vQ" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="680" y="485" width="85" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Frequency"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="YES"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="5"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="-7"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="7"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc3_frequency_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="HCB-xa-zGE"/>
+                                    <action selector="osc3_frequency_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="oUr-2O-doB"/>
+                                    <action selector="osc3_frequency_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="imc-7h-zOG"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VgD-Fe-Gs7">
+                                <rect key="frame" x="271" y="336" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Osc 2" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7bi-5x-8UO">
+                                <rect key="frame" x="296" y="343" width="45" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Osc 3" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HjK-dw-PII">
+                                <rect key="frame" x="544" y="342" width="46" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Osc 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rGa-Ak-f3O">
+                                <rect key="frame" x="145" y="336" width="43" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NxZ-0l-9MF">
+                                <rect key="frame" x="113" y="27" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="L1v-8H-eW6" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="14" y="62" width="91" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Osc"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="pushed" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="OscButtonPushed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="2qy-3z-5oL"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ei5-5W-2ES" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="14" y="108" width="91" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Mix"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="MixButtonPushed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="2yj-bg-kga"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ovz-vd-fQ3" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="14" y="156" width="91" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Filt"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="FiltButtonPushed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="R4S-ag-MsZ"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="G1n-Wp-yiY" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="13" y="209" width="91" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Env"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="EnvButtonPushed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="RWa-Ao-m94"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JKR-52-14F" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="13" y="258" width="91" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Glob"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="GlobButtonPushed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="TTa-Ol-CRj"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="D23-RH-qys" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="14" y="20" width="91" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Mod"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="pushed" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="ModButtonPushed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="YAG-OV-3ZG"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ARL-QO-hMQ" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="162" y="707" width="85" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="On"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="pushed" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc1_on_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="RSe-bo-hxQ"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="vEd-gt-d5y" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="844" y="467" width="108" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="3-1 FM"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="three_one_fm_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="Iyp-Qx-HVJ"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Xps-tk-mzI">
+                                <rect key="frame" x="524" y="336" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rVM-5F-IMW" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="845" y="419" width="108" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="1-2 Sync"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="one_two_sync_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="ojS-cg-zhn"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Vgc-m0-era">
+                                <rect key="frame" x="802" y="331" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="VikingLogo.png" translatesAutoresizingMaskIntoConstraints="NO" id="iiU-zq-1ri">
+                                <rect key="frame" x="841" y="331" width="117" height="68"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OJ3-LI-9Bs" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="162" y="149" width="102" height="124"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Rate"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="Hz"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="6"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="0"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="19"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="lfo_rate_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="S3V-3B-eBg"/>
+                                    <action selector="lfo_rate_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="v1h-Bz-BFD"/>
+                                    <action selector="lfo_rate_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="KMt-AZ-lsF"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VUd-G4-5F0" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="456" y="149" width="99" height="124"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Amount"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="mw_amount_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="Wb5-Zw-Klt"/>
+                                    <action selector="mw_amount_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="gUI-J7-7Ef"/>
+                                    <action selector="mw_amount_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="c3C-lV-yIH"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9zq-E1-fIr" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="751" y="149" width="97" height="124"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Amount"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="on_amount_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="vui-Gn-lAC"/>
+                                    <action selector="on_amount_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="H4L-uW-hpz"/>
+                                    <action selector="on_amount_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="UNk-6G-smo"/>
+                                </connections>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="VikingLogo.png" translatesAutoresizingMaskIntoConstraints="NO" id="1wW-TX-NUf">
+                                <rect key="frame" x="835" y="32" width="117" height="68"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jto-1e-kci">
+                                <rect key="frame" x="288" y="32" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Nej-Lk-Vke">
+                                <rect key="frame" x="563" y="32" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="AsO-DL-cOU" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="145" y="73" width="119" height="75"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Sync"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="lfo_sync_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="6EP-5V-yAN"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5Ts-WR-RqV" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="311" y="50" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Source"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="mw_source_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="4va-an-cF5"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lv7-xs-PiA" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="311" y="129" width="129" height="72"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Destination"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="mw_destination_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="iRX-WN-NGm"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8Ku-mn-pcL" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="311" y="215" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Shaping"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="mw_shaping_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Iq2-A2-JI2"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="zqa-lM-z87" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="603" y="50" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Source"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="on_source_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="YSq-wo-C5e"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MDz-bX-hW6" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="603" y="129" width="129" height="72"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Destination"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="on_destination_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="1A2-vO-MlZ"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZLh-An-Y1I" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="603" y="215" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Shaping"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="on_shaping_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="D3p-2a-G8P"/>
+                                </connections>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Blamsoft.png" translatesAutoresizingMaskIntoConstraints="NO" id="Fbk-6F-JLd">
+                                <rect key="frame" x="951" y="62" width="53" height="166"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="LFO" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="n5O-aY-e4Z">
+                                <rect key="frame" x="156" y="32" width="32" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Mod Wheel Bus" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="f8d-4K-kM3">
+                                <rect key="frame" x="315" y="27" width="121" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="On Bus" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fjS-if-qjm">
+                                <rect key="frame" x="587" y="21" width="56" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Osc 3" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Xn-WN-hwe">
+                                <rect key="frame" x="489" y="646" width="46" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Osc 2" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OjR-AK-lqA">
+                                <rect key="frame" x="322" y="647" width="45" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Osc 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XTc-lj-cYo">
+                                <rect key="frame" x="162" y="642" width="43" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Noise" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tot-7O-mBu">
+                                <rect key="frame" x="655" y="647" width="44" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="K9c-09-Dmn">
+                                <rect key="frame" x="287" y="642" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ew2-QA-zGL">
+                                <rect key="frame" x="462" y="642" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Snu-yV-qSA">
+                                <rect key="frame" x="627" y="642" width="9" height="271"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NNE-sd-8Ya" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="162" y="760" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Volume"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc1_mix_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="pQY-0F-PJ0"/>
+                                    <action selector="osc1_mix_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="p1s-d5-gl4"/>
+                                    <action selector="osc1_mix_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="LQH-Yf-fky"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="12b-sv-Hy6" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="348" y="751" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Volume"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc2_mix_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="x2n-lg-pJ2"/>
+                                    <action selector="osc2_mix_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="2fg-iz-2wA"/>
+                                    <action selector="osc2_mix_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="eWF-9n-oFd"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1c6-J1-nuI" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="513" y="760" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Volume"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc3_mix_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="UBj-pa-k4M"/>
+                                    <action selector="osc3_mix_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="bHA-9w-mZK"/>
+                                    <action selector="osc3_mix_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="u23-4J-pga"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="zaR-MS-ohX" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="697" y="760" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Volume"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="noise_mix_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="eMb-iq-DjC"/>
+                                    <action selector="noise_mix_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="LUB-ch-bUw"/>
+                                    <action selector="noise_mix_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="oGj-Ji-Lmg"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="PVP-1f-jy5" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="336" y="698" width="89" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="On"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="pushed" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc2_on_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="T4f-tm-ReC"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="LZO-gk-cvQ" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="513" y="707" width="90" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="On"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="pushed" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc3_on_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="RfP-9o-QdD"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wAh-sJ-A84" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="844" y="516" width="114" height="49"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="3 KB Off"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="pushed" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="three_kb_control_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="jFB-9c-Mqa"/>
+                                </connections>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Blamsoft.png" translatesAutoresizingMaskIntoConstraints="NO" id="4uW-ps-j2g">
+                                <rect key="frame" x="938" y="711" width="53" height="166"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="U2n-M9-IAe" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="680" y="707" width="86" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="On"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="pushed" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="noise_on_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="I13-tg-TvY"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="PSs-aR-eOi" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="170" y="1072" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Cutoff"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="Hz"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="cutoff_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="j8N-Cy-D2f"/>
+                                    <action selector="cutoff_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="Dlz-h7-b9y"/>
+                                    <action selector="cutoff_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="ZSC-0b-imj"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nGJ-Sw-eYL" customClass="LinearSlider" customModule="VikingFramework">
+                                <rect key="frame" x="171" y="955" width="84" height="110"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Resonance"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="resonance_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="Vum-rS-xIU"/>
+                                    <action selector="resonance_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="Nl3-mJ-DF6"/>
+                                    <action selector="resonance_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="juz-6Y-OOT"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XX9-K1-XOv" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="299" y="1072" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Spacing"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="spacing_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="xX6-iv-buy"/>
+                                    <action selector="spacing_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="FQD-kK-Fst"/>
+                                    <action selector="spacing_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="Dnf-KU-8KV"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fM3-dP-4ZG" customClass="LinearSlider" customModule="VikingFramework">
+                                <rect key="frame" x="299" y="968" width="79" height="83"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="KB Amount"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="kb_cont_amount_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="XIp-te-ped"/>
+                                    <action selector="kb_cont_amount_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="zMJ-ow-azR"/>
+                                    <action selector="kb_cont_amount_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="lnK-8f-bYm"/>
+                                </connections>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Blamsoft.png" translatesAutoresizingMaskIntoConstraints="NO" id="uwX-bw-Af1">
+                                <rect key="frame" x="944" y="958" width="53" height="166"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OYR-nV-4CW" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="412" y="938" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Mode"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="mode_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="tpS-qM-W7w"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Zpw-xF-shR" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="412" y="1062" width="129" height="72"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="HP Poles"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="hp_poles_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Kcp-Kc-esg"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="W3Y-u5-2r5" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="412" y="1131" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="LP Poles"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="lp_poles_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="86k-GE-2m0"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="exs-vh-LHf" customClass="FilterView" customModule="VikingFramework">
+                                <rect key="frame" x="580" y="958" width="332" height="209"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ivr-aE-puQ" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="188" y="1216" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Attack"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="s"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="filter_attack_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="2vK-Re-idV"/>
+                                    <action selector="filter_attack_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="BFL-hg-Gd5"/>
+                                    <action selector="filter_attack_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="1gi-4t-8OI"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="pI5-85-Hsb" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="305" y="1216" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Decay"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="s"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="filter_decay_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="tF8-dA-yUN"/>
+                                    <action selector="filter_decay_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="vrn-Sw-a8e"/>
+                                    <action selector="filter_decay_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="BJj-yl-9cq"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="FAP-nA-WZT" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="410" y="1216" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Sustain"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="filter_sustain_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="ZAI-Gc-ead"/>
+                                    <action selector="filter_sustain_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="ygA-cQ-t2K"/>
+                                    <action selector="filter_sustain_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="Efq-Tf-MKH"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5H4-pl-x6U" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="513" y="1216" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Release"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="s"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="filter_release_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="aDE-pL-P8y"/>
+                                    <action selector="filter_release_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="yHm-l4-gbX"/>
+                                    <action selector="filter_release_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="Q8o-AN-nUR"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kv0-PT-bg0" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="615" y="1216" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Amount"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="filter_amount_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="pB5-ct-pGx"/>
+                                    <action selector="filter_amount_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="h2f-M4-hnU"/>
+                                    <action selector="filter_amount_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="p1B-bI-XCq"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ezo-of-WeP" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="250" y="1307" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Attack"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="s"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="volume_attack_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="4WA-8E-m9e"/>
+                                    <action selector="volume_attack_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="Y7t-Sc-6zX"/>
+                                    <action selector="volume_attack_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="08Q-NL-M5F"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dq8-zT-26T" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="363" y="1307" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Decay"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="s"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="volume_decay_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="KtS-4m-1vS"/>
+                                    <action selector="volume_decay_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="CJC-Hw-6gk"/>
+                                    <action selector="volume_decay_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="69v-q6-3vj"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="s69-DB-okj" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="473" y="1307" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Sustain"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="volume_sustain_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="1gp-QN-phl"/>
+                                    <action selector="volume_sustain_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="8R7-5U-6v4"/>
+                                    <action selector="volume_sustain_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="zNK-Ib-aYd"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="i7B-pJ-rTp">
+                                <rect key="frame" x="145" y="1310" width="615" height="9"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Blamsoft.png" translatesAutoresizingMaskIntoConstraints="NO" id="tfU-y8-KsQ">
+                                <rect key="frame" x="944" y="1241" width="53" height="166"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="VikingLogo.png" translatesAutoresizingMaskIntoConstraints="NO" id="q3N-Qd-Ea6">
+                                <rect key="frame" x="674" y="1340" width="90" height="52"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Amp" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vPf-aO-v2v">
+                                <rect key="frame" x="158" y="1330" width="36" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Filter" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="m20-yh-j22">
+                                <rect key="frame" x="160" y="1221" width="39" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fKt-oN-8N0" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="580" y="1307" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Release"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="unitsText" value="s"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="volume_release_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="PJB-Jo-BT4"/>
+                                    <action selector="volume_release_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="CC6-Pi-Sre"/>
+                                    <action selector="volume_release_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="kj2-yO-3ta"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lh9-hj-Bn4" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="170" y="1522" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Glide Rate"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="glide_rate_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="8oH-PD-uLx"/>
+                                    <action selector="glide_rate_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="nez-Oj-GPR"/>
+                                    <action selector="glide_rate_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="hUp-6j-rmX"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="TSs-Bu-4n9" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="276" y="1522" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Drift"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="stepped" value="YES"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="64"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="0"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="127"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="drift_amount_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="kTc-Ri-c2K"/>
+                                    <action selector="drift_amount_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="wbk-FS-2Ly"/>
+                                    <action selector="drift_amount_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="dmD-Eq-JyW"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="C22-7o-iIF" customClass="LinearSlider" customModule="VikingFramework">
+                                <rect key="frame" x="162" y="1425" width="84" height="110"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Fine"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="stepped" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="2"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="0"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="5"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="fine_tune_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="z66-qf-DXT"/>
+                                    <action selector="fine_tune_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="0nl-cl-uyQ"/>
+                                    <action selector="fine_tune_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="YLp-Ef-gAi"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZZO-Rd-25d" customClass="LinearSlider" customModule="VikingFramework">
+                                <rect key="frame" x="283" y="1425" width="84" height="110"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Bend Range"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="stepped" value="YES"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="12"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="1"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="24"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="pitch_range_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="bXC-5e-Oaq"/>
+                                    <action selector="pitch_range_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="wSJ-Mq-Gbg"/>
+                                    <action selector="pitch_range_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="gJa-Od-S6W"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="TX7-df-B27" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="447" y="1464" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Gate"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="gate_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="bgl-2w-DN7"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xNn-EI-zJS" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="448" y="1532" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Mode"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="kb_mode_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="UPK-M0-duP"/>
+                                </connections>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Tuning" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dtb-Hq-QbO">
+                                <rect key="frame" x="132" y="1425" width="52" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="K4F-Pd-Gto">
+                                <rect key="frame" x="412" y="1441" width="9" height="203"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Keyboard" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pww-1G-htB">
+                                <rect key="frame" x="439" y="1435" width="73" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="z64-Zd-8ir">
+                                <rect key="frame" x="603" y="1441" width="9" height="203"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Pi-Xa-9XN">
+                                <rect key="frame" x="610" y="1508" width="288" height="9"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Output" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RXP-eC-IIU">
+                                <rect key="frame" x="627" y="1532" width="54" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Noise" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gmD-4l-iy8">
+                                <rect key="frame" x="632" y="1441" width="44" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8YS-d4-dz1" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="690" y="1435" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Type"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="noise_circuit_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="DKK-US-bwT"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fZn-dy-ItW" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="717" y="1532" width="84" height="117"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Volume"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="master_volume_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="XTp-vn-Sar"/>
+                                    <action selector="master_volume_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="ttc-16-9df"/>
+                                    <action selector="master_volume_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="q08-Ce-Q4u"/>
+                                </connections>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Blamsoft.png" translatesAutoresizingMaskIntoConstraints="NO" id="l3h-Ue-Eqb">
+                                <rect key="frame" x="944" y="1464" width="53" height="166"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="VikingLogo.png" translatesAutoresizingMaskIntoConstraints="NO" id="vc9-1d-i15">
+                                <rect key="frame" x="467" y="1603" width="90" height="52"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VJW-Pm-YSY" customClass="LinearSlider" customModule="VikingFramework">
+                                <rect key="frame" x="170" y="381" width="84" height="110"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Octave"/>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerValue">
+                                        <integer key="value" value="2"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMin">
+                                        <integer key="value" value="0"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="integerMax">
+                                        <integer key="value" value="5"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="stepped" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc1_octave_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="b8j-sg-3aw"/>
+                                    <action selector="osc1_octave_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="F8M-AC-Aig"/>
+                                    <action selector="osc1_octave_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="Xlj-vg-Mu3"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wwR-Nb-b0G" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="674" y="432" width="108" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Fine"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc3_fine_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="rdB-Nn-gpP"/>
+                                    <action selector="osc3_freq_sensitivity_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="cA4-Xp-Ihu"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Uj4-De-iou" customClass="DropdownBox" customModule="VikingFramework">
+                                <rect key="frame" x="412" y="1005" width="129" height="71"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Circuit"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="filter_circuit_change:" destination="BYZ-38-t0r" eventType="touchUpInside" id="qXW-JY-oGp"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0Ng-50-ZhU" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="394" y="432" width="108" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Fine"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc2_fine_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="EdB-8e-IkK"/>
+                                    <action selector="osc2_freq_sensitivity_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="IpZ-6D-ZuD"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kG1-QK-s6r" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="674" y="367" width="108" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Semi"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc3_freq_semitones_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="AFG-ce-HuU"/>
+                                    <action selector="osc3_semi_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="Sq6-9P-TuT"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3s4-Qb-Xjt" customClass="CircularSlider" customModule="VikingFramework">
+                                <rect key="frame" x="564" y="485" width="77" height="112"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="knobValue">
+                                        <real key="value" value="0.25"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Wave"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="zeroCenter" value="NO"/>
+                                    <userDefinedRuntimeAttribute type="boolean" keyPath="displayWaveform" value="YES"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc3_wave_changed:" destination="BYZ-38-t0r" eventType="editingChanged" id="psD-xX-4Mj"/>
+                                    <action selector="osc3_wave_did_begin:" destination="BYZ-38-t0r" eventType="editingDidBegin" id="2Q7-fl-cg8"/>
+                                    <action selector="osc3_wave_did_end:" destination="BYZ-38-t0r" eventType="editingDidEnd" id="hob-OV-UMP"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Uvk-JG-QBn" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="847" y="568" width="108" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="3 Freq Lo"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="three_frequency_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="8J6-XX-8cS"/>
+                                </connections>
+                            </view>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="m2u-zQ-6Hh" customClass="Button" customModule="VikingFramework">
+                                <rect key="frame" x="394" y="367" width="108" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Semi"/>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="osc2_freq_semitones_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="lOB-me-EAN"/>
+                                    <action selector="osc2_semi_changed:" destination="BYZ-38-t0r" eventType="valueChanged" id="ZA3-YU-doj"/>
+                                </connections>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" red="0.66666668653488159" green="0.66666668653488159" blue="0.66666668653488159" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    </view>
+                    <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                    <size key="freeformSize" width="1024" height="1675"/>
+                    <connections>
+                        <outlet property="cutoff_knob" destination="PSs-aR-eOi" id="Dor-Zb-EqY"/>
+                        <outlet property="drift_amount_knob" destination="TSs-Bu-4n9" id="fAd-sy-gaV"/>
+                        <outlet property="envAmpLabel" destination="vPf-aO-v2v" id="QaU-Lw-l33"/>
+                        <outlet property="envBlamsoftLogo" destination="tfU-y8-KsQ" id="BXq-e5-le1"/>
+                        <outlet property="envButton" destination="G1n-Wp-yiY" id="urZ-La-sKi"/>
+                        <outlet property="envFiltAmpDivider" destination="i7B-pJ-rTp" id="DID-Sj-wjq"/>
+                        <outlet property="envFilterLabel" destination="m20-yh-j22" id="BSL-0C-iEb"/>
+                        <outlet property="envVikingLogo" destination="q3N-Qd-Ea6" id="1ER-qX-RcD"/>
+                        <outlet property="filtBlamsoftLogo" destination="uwX-bw-Af1" id="HiH-bg-glK"/>
+                        <outlet property="filtBodeView" destination="exs-vh-LHf" id="urU-xC-VFQ"/>
+                        <outlet property="filtButton" destination="ovz-vd-fQ3" id="vtS-p8-wVr"/>
+                        <outlet property="filter_amount_knob" destination="kv0-PT-bg0" id="tDh-N9-7vL"/>
+                        <outlet property="filter_attack_knob" destination="Ivr-aE-puQ" id="HMQ-eO-uV7"/>
+                        <outlet property="filter_circuit_popup" destination="Uj4-De-iou" id="tvM-wZ-9MZ"/>
+                        <outlet property="filter_decay_knob" destination="pI5-85-Hsb" id="HbT-iG-uqD"/>
+                        <outlet property="filter_release_knob" destination="5H4-pl-x6U" id="a0T-sZ-oEE"/>
+                        <outlet property="filter_sustain_knob" destination="FAP-nA-WZT" id="eP2-oX-mZT"/>
+                        <outlet property="fine_tune_slider" destination="C22-7o-iIF" id="zUe-SK-Ibn"/>
+                        <outlet property="gate_popup" destination="TX7-df-B27" id="AKK-Oc-kLp"/>
+                        <outlet property="glide_rate_knob" destination="lh9-hj-Bn4" id="wtI-aD-7HC"/>
+                        <outlet property="globBlamsoftLogo" destination="l3h-Ue-Eqb" id="aQ0-fm-FCh"/>
+                        <outlet property="globButton" destination="JKR-52-14F" id="MoL-8f-vqk"/>
+                        <outlet property="globKBNoiseOutputDivider" destination="z64-Zd-8ir" id="G7P-bQ-Tcp"/>
+                        <outlet property="globKeyboardLabel" destination="pww-1G-htB" id="Jvs-Fs-zrN"/>
+                        <outlet property="globNoiseLabel" destination="gmD-4l-iy8" id="VWV-gH-fcc"/>
+                        <outlet property="globNoiseOutputDivider" destination="7Pi-Xa-9XN" id="do0-97-WLj"/>
+                        <outlet property="globOutputLabel" destination="RXP-eC-IIU" id="LRp-Ja-9iN"/>
+                        <outlet property="globTuningKBDivider" destination="K4F-Pd-Gto" id="MJK-54-PaL"/>
+                        <outlet property="globTuningLabel" destination="dtb-Hq-QbO" id="TQT-Lh-Hpk"/>
+                        <outlet property="globVikingLogo" destination="vc9-1d-i15" id="mR0-fD-maO"/>
+                        <outlet property="hp_poles_popup" destination="Zpw-xF-shR" id="F0x-7l-QIJ"/>
+                        <outlet property="kb_cont_amount_slider" destination="fM3-dP-4ZG" id="lDq-iX-QQO"/>
+                        <outlet property="kb_mode_popup" destination="xNn-EI-zJS" id="fRl-tc-nOv"/>
+                        <outlet property="lfoLabel" destination="n5O-aY-e4Z" id="y78-Hp-SzZ"/>
+                        <outlet property="lfoRateKnob" destination="OJ3-LI-9Bs" id="2UR-i1-8Mj"/>
+                        <outlet property="lfo_sync_popup" destination="AsO-DL-cOU" id="hNY-K0-WML"/>
+                        <outlet property="lp_poles_popup" destination="W3Y-u5-2r5" id="ja4-8v-1Uy"/>
+                        <outlet property="master_volume_knob" destination="fZn-dy-ItW" id="HaO-se-crr"/>
+                        <outlet property="mixBlamsoftLogo" destination="4uW-ps-j2g" id="DxO-XD-UNF"/>
+                        <outlet property="mixButton" destination="Ei5-5W-2ES" id="h0w-uE-yQd"/>
+                        <outlet property="mixNoiseLabel" destination="tot-7O-mBu" id="M6P-GU-IgV"/>
+                        <outlet property="mixOsc12Divider" destination="K9c-09-Dmn" id="kg4-gC-IIw"/>
+                        <outlet property="mixOsc1Label" destination="XTc-lj-cYo" id="cbv-gc-Stg"/>
+                        <outlet property="mixOsc23Divider" destination="ew2-QA-zGL" id="f6t-3e-um9"/>
+                        <outlet property="mixOsc2Label" destination="OjR-AK-lqA" id="Sxf-GK-t6P"/>
+                        <outlet property="mixOsc3Label" destination="2Xn-WN-hwe" id="sFQ-BH-1YP"/>
+                        <outlet property="mixOsc3NoiseDivider" destination="Snu-yV-qSA" id="bSM-SL-Baz"/>
+                        <outlet property="modBlamsoftLogo" destination="Fbk-6F-JLd" id="FVd-eE-5W7"/>
+                        <outlet property="modButton" destination="D23-RH-qys" id="l9H-W8-DOb"/>
+                        <outlet property="modLFOMWDivider" destination="jto-1e-kci" id="Thf-a8-ycF"/>
+                        <outlet property="modMWOnDivider" destination="Nej-Lk-Vke" id="arb-QC-ith"/>
+                        <outlet property="modVikingLogo" destination="1wW-TX-NUf" id="xPe-9i-fEf"/>
+                        <outlet property="modeDivider" destination="NxZ-0l-9MF" id="IpX-YD-GkO"/>
+                        <outlet property="mode_popup" destination="OYR-nV-4CW" id="5mg-A7-MiC"/>
+                        <outlet property="mwBusLabel" destination="f8d-4K-kM3" id="hPL-Zi-3lk"/>
+                        <outlet property="mw_amount_knob" destination="VUd-G4-5F0" id="j2z-qd-ce8"/>
+                        <outlet property="mw_destination_popup" destination="lv7-xs-PiA" id="ChZ-EV-wUn"/>
+                        <outlet property="mw_shaping_popup" destination="8Ku-mn-pcL" id="ckW-aU-1Zs"/>
+                        <outlet property="mw_source_popup" destination="5Ts-WR-RqV" id="ryv-gf-uaz"/>
+                        <outlet property="noise_circuit_popup" destination="8YS-d4-dz1" id="BCc-4W-lEZ"/>
+                        <outlet property="noise_mix_knob" destination="zaR-MS-ohX" id="Uqe-D6-Hut"/>
+                        <outlet property="noise_on_button" destination="U2n-M9-IAe" id="VwE-uo-eHC"/>
+                        <outlet property="onBusLabel" destination="fjS-if-qjm" id="6bv-bb-lMx"/>
+                        <outlet property="on_amount_knob" destination="9zq-E1-fIr" id="3ho-Ti-w2R"/>
+                        <outlet property="on_destination_popup" destination="MDz-bX-hW6" id="Dbr-UO-TUW"/>
+                        <outlet property="on_shaping_popup" destination="ZLh-An-Y1I" id="IKT-Uh-Vjh"/>
+                        <outlet property="on_source_popup" destination="zqa-lM-z87" id="xY2-Ko-scM"/>
+                        <outlet property="one_two_sync_button" destination="rVM-5F-IMW" id="Szh-LH-Pq6"/>
+                        <outlet property="osc12Divider" destination="VgD-Fe-Gs7" id="pEj-G3-7Fe"/>
+                        <outlet property="osc1Label" destination="rGa-Ak-f3O" id="P31-7J-YrX"/>
+                        <outlet property="osc1_mix_knob" destination="NNE-sd-8Ya" id="gF7-Z0-zJz"/>
+                        <outlet property="osc1_octave_slider" destination="VJW-Pm-YSY" id="l43-eS-630"/>
+                        <outlet property="osc1_on_button" destination="ARL-QO-hMQ" id="08d-E5-d9h"/>
+                        <outlet property="osc1_wave_knob" destination="zft-7O-yxC" id="gqW-Uf-oRW"/>
+                        <outlet property="osc23Divider" destination="Xps-tk-mzI" id="IRp-DU-SfF"/>
+                        <outlet property="osc2FrequencyKnob" destination="kEt-aL-d17" id="rAc-k0-k7o"/>
+                        <outlet property="osc2Label" destination="7bi-5x-8UO" id="6ku-92-Ioa"/>
+                        <outlet property="osc2_freq_semitones_button" destination="m2u-zQ-6Hh" id="tXU-Sw-jPW"/>
+                        <outlet property="osc2_freq_sensitivity_button" destination="0Ng-50-ZhU" id="ahL-7v-DXL"/>
+                        <outlet property="osc2_mix_knob" destination="12b-sv-Hy6" id="GBb-kI-ffR"/>
+                        <outlet property="osc2_octave_slider" destination="6mP-uP-oGz" id="gdg-bQ-W9Q"/>
+                        <outlet property="osc2_on_button" destination="PVP-1f-jy5" id="v5K-5m-46R"/>
+                        <outlet property="osc2_wave_knob" destination="xre-zC-CHd" id="8s8-Iv-pqe"/>
+                        <outlet property="osc3FrequencyKnob" destination="u3T-tv-5vQ" id="QR9-Go-8OI"/>
+                        <outlet property="osc3Label" destination="HjK-dw-PII" id="fFp-ia-odJ"/>
+                        <outlet property="osc3_freq_semitones_button" destination="kG1-QK-s6r" id="o9g-qX-nYk"/>
+                        <outlet property="osc3_freq_sensitivity_button" destination="wwR-Nb-b0G" id="cVb-px-h9f"/>
+                        <outlet property="osc3_mix_knob" destination="1c6-J1-nuI" id="png-It-Zo6"/>
+                        <outlet property="osc3_octave_slider" destination="U3u-AW-lbX" id="CTQ-Pv-hWl"/>
+                        <outlet property="osc3_on_button" destination="LZO-gk-cvQ" id="Hyf-fX-Fit"/>
+                        <outlet property="osc3_wave_knob" destination="3s4-Qb-Xjt" id="Or9-CM-WaB"/>
+                        <outlet property="oscButton" destination="L1v-8H-eW6" id="OiM-tC-eEI"/>
+                        <outlet property="oscButtonsDivider" destination="Vgc-m0-era" id="gA4-ao-NGZ"/>
+                        <outlet property="oscVikingLogo" destination="iiU-zq-1ri" id="8l9-Ud-gOn"/>
+                        <outlet property="pitch_range_slider" destination="ZZO-Rd-25d" id="g9m-S9-vGg"/>
+                        <outlet property="resonance_slider" destination="nGJ-Sw-eYL" id="IiQ-K1-11V"/>
+                        <outlet property="spacing_knob" destination="XX9-K1-XOv" id="GgH-wm-N0n"/>
+                        <outlet property="three_frequency_button" destination="Uvk-JG-QBn" id="EgE-vf-h0Z"/>
+                        <outlet property="three_kb_control_button" destination="wAh-sJ-A84" id="nqD-cW-zf7"/>
+                        <outlet property="three_one_fm_button" destination="vEd-gt-d5y" id="XD6-3m-hOw"/>
+                        <outlet property="volume_attack_knob" destination="ezo-of-WeP" id="Nfc-1F-k4p"/>
+                        <outlet property="volume_decay_knob" destination="dq8-zT-26T" id="G4U-MX-69s"/>
+                        <outlet property="volume_release_knob" destination="fKt-oN-8N0" id="Ezm-J7-MIb"/>
+                        <outlet property="volume_sustain_knob" destination="s69-DB-okj" id="bgZ-6n-6DT"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1581.679389312977" y="337.67605633802816"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="Blamsoft.png" width="340" height="2644"/>
+        <image name="VikingLogo.png" width="906" height="630"/>
+    </resources>
+</document>
