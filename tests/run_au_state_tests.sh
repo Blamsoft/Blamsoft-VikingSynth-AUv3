@@ -26,6 +26,7 @@ xcrun --sdk iphonesimulator clang++ -std=c++17 -fobjc-arc -g \
     -mios-simulator-version-min=15.0 \
     -framework Foundation \
     -framework AudioToolbox \
+    -framework AVFoundation \
     -F "$FRAMEWORK_DIR" \
     -framework VikingFramework \
     -I "$ROOT/VK1/iOSAUInstrument/VikingFramework" \

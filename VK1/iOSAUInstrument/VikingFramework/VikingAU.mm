@@ -18557,7 +18557,11 @@ static NSString * const kVKVersionKey = @"vk.version";
     }
     
     _inputBus.allocateRenderResources(self.maximumFramesToRender);
-    
+
+    // The host may raise maximumFramesToRender above the 512-frame default
+    // before allocation. iOS uses 4096 frames when the screen locks.
+    _kernel.maximumFramesToRender = self.maximumFramesToRender;
+    _kernel.allocateScratch(self.maximumFramesToRender);
     _kernel.init(self.outputBus.format.channelCount, self.outputBus.format.sampleRate);
     _kernel.reset();
     

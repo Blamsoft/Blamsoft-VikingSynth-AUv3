@@ -20,6 +20,22 @@
 class VikingDSPKernel : public DSPKernel {
 public:
     AUAudioFrameCount maximumFramesToRender = 512;
+
+    void allocateScratch(AUAudioFrameCount frames) {
+        AUAudioFrameCount needed = frames > 4096 ? frames : 4096;
+        if (needed == scratchFrames && outputl != nullptr) {
+            return;
+        }
+        delete[] outputl;
+        delete[] outputl_prev;
+        delete[] outputr;
+        delete[] outputr_prev;
+        outputl = new float[needed];
+        outputl_prev = new float[needed];
+        outputr = new float[needed];
+        outputr_prev = new float[needed];
+        scratchFrames = needed;
+    }
 	
     void init(int channelCount, double inSampleRate) {
         if (std::isfinite(inSampleRate) && inSampleRate > 0.0) {
@@ -70,9 +86,8 @@ public:
     }
 	
 	void process(AUAudioFrameCount frameCount, AUAudioFrameCount bufferOffset) override {
-        // The scratch buffers hold 4096 samples. A larger request is rendered
-        // in pieces so an oversized host block cannot write past those arrays.
-        const AUAudioFrameCount scratchFrames = 4096;
+        // A request larger than the scratch buffers is rendered in pieces so
+        // it cannot write past those arrays.
         while (frameCount > scratchFrames) {
             process(scratchFrames, bufferOffset);
             frameCount -= scratchFrames;
@@ -353,10 +368,11 @@ private:
     dsp_t *state;
     dsp_t *state_prev;
     
-    float *outputl;
-    float *outputl_prev;
-    float *outputr;
-    float *outputr_prev;
+    float *outputl = nullptr;
+    float *outputl_prev = nullptr;
+    float *outputr = nullptr;
+    float *outputr_prev = nullptr;
+    AUAudioFrameCount scratchFrames = 0;
     
     float cross_fader;
 	
@@ -543,6 +559,7 @@ public:
         outputl_prev = new float[4096];
         outputr = new float[4096];
         outputr_prev = new float[4096];
+        scratchFrames = 4096;
         properties->pitch_bend_with_cv = 0.5f;
         properties_prev->pitch_bend_with_cv = 0.5f;
         cross_fader = 1.0f;

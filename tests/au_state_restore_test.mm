@@ -6,11 +6,13 @@
 // stored value is read with the value provider temporarily removed.
 
 #import <AudioToolbox/AudioToolbox.h>
+#import <AVFoundation/AVFoundation.h>
 #import <Foundation/Foundation.h>
 #import "VikingAU.h"
 
 #include <cmath>
 #include <cstdio>
+#include <vector>
 
 static int g_fails = 0;
 
@@ -176,12 +178,58 @@ static void testFactoryPresetStillApplies() {
     expect(restored.currentPreset.number == 228, "current preset is the selected factory preset");
 }
 
+static void testHostFrameCounts() {
+    AUv3Viking *unit = makeUnit();
+    unit.maximumFramesToRender = 4096;
+    NSError *error = nil;
+    AVAudioFormat *format = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:44100 channels:2];
+    expect([unit.outputBusses[0] setFormat:format error:&error], "output format accepts 4096-frame renders");
+    expect([unit allocateRenderResourcesAndReturnError:&error], "allocate succeeds at 4096 frames");
+
+    AUInternalRenderBlock render = unit.internalRenderBlock;
+    expect(render != nil, "render block exists");
+
+    const AUAudioFrameCount counts[] = {1024, 4096};
+    double sampleTime = 0;
+    for (AUAudioFrameCount frames : counts) {
+        std::vector<float> left(frames, 12345.0f);
+        std::vector<float> right(frames, 12345.0f);
+        AudioBufferList list;
+        list.mNumberBuffers = 2;
+        list.mBuffers[0].mNumberChannels = 1;
+        list.mBuffers[0].mDataByteSize = frames * sizeof(float);
+        list.mBuffers[0].mData = left.data();
+        list.mBuffers[1].mNumberChannels = 1;
+        list.mBuffers[1].mDataByteSize = frames * sizeof(float);
+        list.mBuffers[1].mData = right.data();
+        AudioTimeStamp timestamp = {};
+        timestamp.mSampleTime = sampleTime;
+        AudioUnitRenderActionFlags flags = 0;
+        AUAudioUnitStatus status = render(&flags, &timestamp, frames, 0, &list, nullptr, nullptr);
+        char msg[96];
+        std::snprintf(msg, sizeof(msg), "render of %u frames succeeds", (unsigned)frames);
+        expect(status == noErr, msg);
+        bool wrote = true;
+        for (AUAudioFrameCount i = 0; i < frames; ++i) {
+            if (left[i] == 12345.0f || right[i] == 12345.0f || !std::isfinite(left[i]) || !std::isfinite(right[i])) {
+                wrote = false;
+                break;
+            }
+        }
+        std::snprintf(msg, sizeof(msg), "render of %u frames writes both channels", (unsigned)frames);
+        expect(wrote, msg);
+        sampleTime += frames;
+    }
+    [unit deallocateRenderResources];
+}
+
 int main() {
     @autoreleasepool {
         testSnapshotRoundTrip();
         testDocumentRoundTrip();
         testLegacyStateWithoutSnapshot();
         testFactoryPresetStillApplies();
+        testHostFrameCounts();
         if (g_fails) {
             std::fprintf(stderr, "%d state restore checks failed\n", g_fails);
             return 1;
