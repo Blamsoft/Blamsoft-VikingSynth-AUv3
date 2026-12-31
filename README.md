@@ -6,7 +6,7 @@ Viking Synth is the iOS Audio Unit v3 instrument version of Blamsoft's VK-1 Viki
 
 - Audio Unit component (type / subtype / manufacturer, from `VK1/iOSAUInstrument/VikingAppExtension/Info.plist`): `aumu / fltr / blaM`
 - Bundle IDs: `com.blamsoft.*` (see the Xcode project)
-- Marketing version in the Xcode project: `1.2.0`
+- Marketing version in the Xcode project: `1.2.1`
 
 ## License
 

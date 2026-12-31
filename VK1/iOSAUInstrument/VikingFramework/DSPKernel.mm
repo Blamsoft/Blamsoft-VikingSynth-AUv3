@@ -27,14 +27,14 @@ void DSPKernel::handleOneEvent(AURenderEvent const *event) {
 }
 
 void DSPKernel::performAllSimultaneousEvents(AUEventSampleTime now, AURenderEvent const *&event) {
-    do {
+    // Consume every event that is due, including ones stamped before `now`.
+    // The previous loop only continued while the stamp was exactly `now`, so a
+    // stamp earlier than the buffer made (eventTime - now) wrap to a huge
+    // unsigned frame count and process() read past the output buffers.
+    while (event && event->head.eventSampleTime <= now) {
         handleOneEvent(event);
-        
-        // Go to next event.
         event = event->head.next;
-        
-        // While event is not null and is simultaneous.
-    } while (event && event->head.eventSampleTime == now);
+    }
 }
 
 /**
@@ -54,8 +54,16 @@ void DSPKernel::processWithEvents(AudioTimeStamp const *timestamp, AUAudioFrameC
             process(framesRemaining, bufferOffset);
             return;
         }
-        
-        AUAudioFrameCount const framesThisSegment = AUAudioFrameCount(event->head.eventSampleTime - now);
+
+        // Never ask process() for more frames than this render still owns.
+        AUAudioFrameCount framesThisSegment = 0;
+        if (event->head.eventSampleTime > now) {
+            AUEventSampleTime delta = event->head.eventSampleTime - now;
+            if (delta > (AUEventSampleTime)framesRemaining) {
+                delta = (AUEventSampleTime)framesRemaining;
+            }
+            framesThisSegment = (AUAudioFrameCount)delta;
+        }
         
         // Compute everything before the next event.
         if (framesThisSegment > 0) {
@@ -72,4 +80,3 @@ void DSPKernel::processWithEvents(AudioTimeStamp const *timestamp, AUAudioFrameC
         performAllSimultaneousEvents(now, event);
     }
 }
-

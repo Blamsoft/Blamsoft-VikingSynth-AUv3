@@ -21,11 +21,18 @@
 @end
 
 
+static NSString * const kVKParametersKey = @"vk.parameters";
+static NSString * const kVKPresetKey = @"vk.presetNumber";
+static NSString * const kVKVersionKey = @"vk.version";
+
 @implementation AUv3Viking {
 	// C++ members need to be ivars; they would be copied on access if they were properties.
     VikingDSPKernel _kernel;
     BufferedInputBus _inputBus;
     AUHostMusicalContextBlock _mcb;
+    NSArray<AUAudioUnitPreset *> *_factoryPresets;
+    AUAudioUnitPreset *_currentPreset;
+    BOOL _restoringState;
 }
 @synthesize parameterTree = _parameterTree;
 
@@ -1389,7 +1396,7 @@
 
 // %GENERATE_PRESETS%
 // Preset List
-- (NSArray <AUAudioUnitPreset *> *)factoryPresets {
+- (NSArray <AUAudioUnitPreset *> *)vk_buildFactoryPresets {
     AUAudioUnitPreset *preset_0 = [[AUAudioUnitPreset alloc] init];
     preset_0.name = @"Default";
     preset_0.number = 0;
@@ -2310,10 +2317,49 @@
     ];
 }
 
+- (NSArray<AUAudioUnitPreset *> *)factoryPresets {
+    // Allocate the preset objects once. A new array on every call gives hosts
+    // a different object for the same number, and GarageBand can then treat
+    // the saved preset as missing.
+    if (_factoryPresets == nil) {
+        _factoryPresets = [self vk_buildFactoryPresets];
+    }
+    return _factoryPresets;
+}
+
+- (AUAudioUnitPreset *)vk_cachedPresetNumber:(NSInteger)number {
+    for (AUAudioUnitPreset *preset in self.factoryPresets) {
+        if (preset.number == number) {
+            return preset;
+        }
+    }
+    return nil;
+}
+
+- (AUAudioUnitPreset *)currentPreset {
+    return _currentPreset;
+}
+
 // Presets
 - (void)setCurrentPreset:(AUAudioUnitPreset *)currentPreset {
-    [super setCurrentPreset:currentPreset];
-    NSLog(@"Preset: %d, %@", (int)currentPreset.number, currentPreset.name);
+    if (currentPreset == nil) {
+        _currentPreset = nil;
+        return;
+    }
+    AUAudioUnitPreset *cached = [self vk_cachedPresetNumber:currentPreset.number];
+    if (cached == nil) {
+        return;
+    }
+    BOOL samePreset = (_currentPreset != nil && _currentPreset.number == cached.number);
+    _currentPreset = cached;
+    // State restore, and a host re-selecting the preset just restored, must
+    // not replace the saved parameter snapshot with the factory values.
+    if (_restoringState || samePreset) {
+        return;
+    }
+    [super setCurrentPreset:cached];
+    NSLog(@"Preset: %d, %@", (int)cached.number, cached.name);
+    currentPreset = cached;
     if (currentPreset.number == 0) {
         for (AUParameter *param in _parameterTree.allParameters) {
             if ([param.identifier isEqual: @"pitch_range"]) { [param setValue:1 + 11]; }
@@ -18401,11 +18447,89 @@
 
 // %END_GENERATE_PRESETS%
 
-- (void)setFullState:(NSDictionary<NSString *,id> *)fullState {
-    [super setFullState:fullState];
+- (NSDictionary<NSString *, NSNumber *> *)vk_parameterSnapshot {
+    NSMutableDictionary<NSString *, NSNumber *> *snapshot = [NSMutableDictionary dictionary];
+    for (AUParameter *param in _parameterTree.allParameters) {
+        snapshot[param.identifier] = @(_kernel.getParameter(param.address));
+    }
+    return snapshot;
+}
+
+- (void)vk_applySnapshot:(NSDictionary *)snapshot {
+    for (AUParameter *param in _parameterTree.allParameters) {
+        id value = snapshot[param.identifier];
+        if ([value isKindOfClass:[NSNumber class]]) {
+            param.value = [(NSNumber *)value floatValue];
+        }
+    }
+}
+
+- (void)vk_syncKernelFromStoredValues {
+    // 1.2.0 documents only contain the parameter-tree archive. Reading
+    // param.value through implementorValueProvider would return the kernel,
+    // which still has factory defaults on a fresh load.
+    AUImplementorValueProvider provider = _parameterTree.implementorValueProvider;
+    _parameterTree.implementorValueProvider = nil;
     for (AUParameter *param in _parameterTree.allParameters) {
         [param setValue:param.value];
     }
+    _parameterTree.implementorValueProvider = provider;
+}
+
+- (NSMutableDictionary<NSString *, id> *)vk_annotatedState:(NSDictionary<NSString *, id> *)state {
+    NSMutableDictionary<NSString *, id> *annotated = state ? [state mutableCopy] : [NSMutableDictionary dictionary];
+    annotated[kVKParametersKey] = [self vk_parameterSnapshot];
+    annotated[kVKVersionKey] = @1;
+    if (_currentPreset) {
+        annotated[kVKPresetKey] = @(_currentPreset.number);
+    } else {
+        [annotated removeObjectForKey:kVKPresetKey];
+    }
+    return annotated;
+}
+
+- (void)vk_restoreState:(NSDictionary<NSString *, id> *)fullState document:(BOOL)document {
+    if (_restoringState) {
+        if (document) {
+            [super setFullStateForDocument:fullState];
+        } else {
+            [super setFullState:fullState];
+        }
+        return;
+    }
+    _restoringState = YES;
+    id snapshot = fullState[kVKParametersKey];
+    id presetNumber = fullState[kVKPresetKey];
+    if (document) {
+        [super setFullStateForDocument:fullState];
+    } else {
+        [super setFullState:fullState];
+    }
+    if ([snapshot isKindOfClass:[NSDictionary class]]) {
+        [self vk_applySnapshot:snapshot];
+    } else {
+        [self vk_syncKernelFromStoredValues];
+    }
+    if ([presetNumber isKindOfClass:[NSNumber class]]) {
+        _currentPreset = [self vk_cachedPresetNumber:[(NSNumber *)presetNumber integerValue]];
+    }
+    _restoringState = NO;
+}
+
+- (NSDictionary<NSString *,id> *)fullState {
+    return [self vk_annotatedState:[super fullState]];
+}
+
+- (NSDictionary<NSString *,id> *)fullStateForDocument {
+    return [self vk_annotatedState:[super fullStateForDocument]];
+}
+
+- (void)setFullState:(NSDictionary<NSString *,id> *)fullState {
+    [self vk_restoreState:fullState document:NO];
+}
+
+- (void)setFullStateForDocument:(NSDictionary<NSString *,id> *)fullStateForDocument {
+    [self vk_restoreState:fullStateForDocument document:YES];
 }
 
 - (AUAudioUnitBusArray *)inputBusses {
@@ -18433,7 +18557,11 @@
     }
     
     _inputBus.allocateRenderResources(self.maximumFramesToRender);
-    
+
+    // The host may raise maximumFramesToRender above the 512-frame default
+    // before allocation. iOS uses 4096 frames when the screen locks.
+    _kernel.maximumFramesToRender = self.maximumFramesToRender;
+    _kernel.allocateScratch(self.maximumFramesToRender);
     _kernel.init(self.outputBus.format.channelCount, self.outputBus.format.sampleRate);
     _kernel.reset();
     
@@ -18487,6 +18615,10 @@
                               AudioBufferList            *outputData,
                               const AURenderEvent        *realtimeEventListHead,
                               AURenderPullInputBlock      pullInputBlock) {
+        if (frameCount > state->maximumFramesToRender) {
+            return kAudioUnitErr_TooManyFramesToProcess;
+        }
+
         // Musical Context
         double currentTempo;
         double timeSignatureNumerator;

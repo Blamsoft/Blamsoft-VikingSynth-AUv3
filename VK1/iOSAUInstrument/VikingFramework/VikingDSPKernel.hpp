@@ -15,17 +15,42 @@
 #import "dsp.h"
 #import "DSPKernel.hpp"
 #import "ParameterRamper.hpp"
+#import <cmath>
 
 class VikingDSPKernel : public DSPKernel {
 public:
+    AUAudioFrameCount maximumFramesToRender = 512;
+
+    void allocateScratch(AUAudioFrameCount frames) {
+        AUAudioFrameCount needed = frames > 4096 ? frames : 4096;
+        if (needed == scratchFrames && outputl != nullptr) {
+            return;
+        }
+        delete[] outputl;
+        delete[] outputl_prev;
+        delete[] outputr;
+        delete[] outputr_prev;
+        outputl = new float[needed];
+        outputl_prev = new float[needed];
+        outputr = new float[needed];
+        outputr_prev = new float[needed];
+        scratchFrames = needed;
+    }
 	
     void init(int channelCount, double inSampleRate) {
-		sampleRate = float(inSampleRate);
+        if (std::isfinite(inSampleRate) && inSampleRate > 0.0) {
+            sampleRate = float(inSampleRate);
+        }
         properties->tempo = 128;
+        channelCount_ = channelCount;
 	}
 	
 	void reset() {
+        // Keep the host sample rate set by init(). Clearing both voices drops
+        // sounding notes and the previous crossfade without changing parameters.
         state->reset();
+        state_prev->reset();
+        cross_fader = 1.0f;
 	}
 	
 	void setBuffers(AudioBufferList* inBufferList, AudioBufferList* outBufferList) {
@@ -61,6 +86,13 @@ public:
     }
 	
 	void process(AUAudioFrameCount frameCount, AUAudioFrameCount bufferOffset) override {
+        // A request larger than the scratch buffers is rendered in pieces so
+        // it cannot write past those arrays.
+        while (frameCount > scratchFrames) {
+            process(scratchFrames, bufferOffset);
+            frameCount -= scratchFrames;
+            bufferOffset += scratchFrames;
+        }
         if (properties->osc1_on != osc1_on_value ||
             properties->osc2_on != osc2_on_value ||
             properties->osc3_on != osc3_on_value ||
@@ -296,18 +328,32 @@ public:
             }
         }
         
-        TJBox_AudioSample *output_buffers[2];
-        output_buffers[0] = (float*)outBufferListPtr->mBuffers[0].mData  + bufferOffset;
-        output_buffers[1] = (float*)outBufferListPtr->mBuffers[1].mData  + bufferOffset;
+        float *left = nullptr;
+        float *right = nullptr;
+        if (outBufferListPtr && outBufferListPtr->mNumberBuffers > 0 && outBufferListPtr->mBuffers[0].mData) {
+            left = (float*)outBufferListPtr->mBuffers[0].mData + bufferOffset;
+        }
+        if (outBufferListPtr && outBufferListPtr->mNumberBuffers > 1 && outBufferListPtr->mBuffers[1].mData) {
+            right = (float*)outBufferListPtr->mBuffers[1].mData + bufferOffset;
+        }
+        if (!left) {
+            return;
+        }
         for (int i = 0; i < frameCount; i++) {
+            float leftSample;
+            float rightSample;
             if (cross_fader < 1.0f) {
-                output_buffers[0][i] = (1 - cross_fader)*outputl_prev[i] + cross_fader*outputl[i];
-                output_buffers[1][i] = (1 - cross_fader)*outputr_prev[i] + cross_fader*outputr[i];
+                leftSample = (1 - cross_fader)*outputl_prev[i] + cross_fader*outputl[i];
+                rightSample = (1 - cross_fader)*outputr_prev[i] + cross_fader*outputr[i];
                 cross_fader += 1.0f/(sampleRate*0.1f); // 0.1 seconds
             }
             else {
-                output_buffers[0][i] = outputl[i];
-                output_buffers[1][i] = outputr[i];
+                leftSample = outputl[i];
+                rightSample = outputr[i];
+            }
+            left[i] = leftSample;
+            if (right) {
+                right[i] = rightSample;
             }
         }
     }
@@ -322,17 +368,35 @@ private:
     dsp_t *state;
     dsp_t *state_prev;
     
-    float *outputl;
-    float *outputl_prev;
-    float *outputr;
-    float *outputr_prev;
+    float *outputl = nullptr;
+    float *outputl_prev = nullptr;
+    float *outputr = nullptr;
+    float *outputr_prev = nullptr;
+    AUAudioFrameCount scratchFrames = 0;
     
     float cross_fader;
 	
 	float sampleRate = 44100.0;
+    int channelCount_ = 2;
 	
 	AudioBufferList* inBufferListPtr = nullptr;
 	AudioBufferList* outBufferListPtr = nullptr;
+
+    AUValue sanitizedParameter(AUParameterAddress address, AUValue value) {
+        if (!std::isfinite(value)) {
+            return getParameter(address);
+        }
+        float low = 0.0f;
+        float high = 1.0f;
+        if (!parameterRange(address, low, high)) {
+            return value;
+        }
+        if (value < low) return low;
+        if (value > high) return high;
+        return value;
+    }
+
+    bool parameterRange(AUParameterAddress address, float &low, float &high);
 
 public:
     // %GENERATE%
@@ -495,6 +559,7 @@ public:
         outputl_prev = new float[4096];
         outputr = new float[4096];
         outputr_prev = new float[4096];
+        scratchFrames = 4096;
         properties->pitch_bend_with_cv = 0.5f;
         properties_prev->pitch_bend_with_cv = 0.5f;
         cross_fader = 1.0f;
@@ -592,6 +657,7 @@ public:
     }
     
     void setParameter(AUParameterAddress address, AUValue value) {
+        value = sanitizedParameter(address, value);
         switch (address) {
             case pitch_range_address:
                 pitch_range_value = value;
@@ -943,6 +1009,7 @@ public:
     }
     
     void startRamp(AUParameterAddress address, AUValue value, AUAudioFrameCount duration) override {
+        value = sanitizedParameter(address, value);
         switch (address) {
             case pitch_range_address:
                 pitch_range_value = value;
@@ -1153,5 +1220,79 @@ public:
     
     // %END_GENERATE%
 };
+
+inline bool VikingDSPKernel::parameterRange(AUParameterAddress address, float &low, float &high) {
+    switch (address) {
+        case pitch_range_address: low = 1; high = 24; return true;
+        case lfo_rate_normal_address: low = 0.2f * powf(2.f, 7.9657842846620870436109582884682f * 0.0f); high = 0.2f * powf(2.f, 7.9657842846620870436109582884682f * 1.0f); return true;
+        case lfo_rate_synced_address: low = 0; high = 19; return true;
+        case lfo_sync_address: low = 0; high = 3; return true;
+        case fine_tune_address: low = -3; high = 3; return true;
+        case glide_rate_address: low = 0; high = 10; return true;
+        case mw_source_address: low = 0; high = 18; return true;
+        case mw_destination_address: low = 0; high = 13; return true;
+        case mw_shaping_address: low = 0; high = 38; return true;
+        case mw_amount_address: low = 0; high = 10; return true;
+        case on_source_address: low = 0; high = 18; return true;
+        case on_destination_address: low = 0; high = 13; return true;
+        case on_shaping_address: low = 0; high = 38; return true;
+        case on_amount_address: low = 0; high = 10; return true;
+        case osc1_octave_address: low = 0; high = 5; return true;
+        case osc1_wave_address: low = 0; high = 10; return true;
+        case one_two_sync_address: low = 0; high = 1; return true;
+        case osc2_freq_normal_address: low = -7; high = 7; return true;
+        case osc2_freq_sensitive_address: low = -0.7f; high = 0.7f; return true;
+        case osc2_octave_address: low = 0; high = 5; return true;
+        case osc2_wave_address: low = 0; high = 10; return true;
+        case osc3_freq_normal_address: low = -7; high = 7; return true;
+        case osc3_freq_sensitive_address: low = -0.7f; high = 0.7f; return true;
+        case osc3_octave_address: low = 0; high = 5; return true;
+        case osc3_wave_address: low = 0; high = 10; return true;
+        case three_one_fm_address: low = 0; high = 1; return true;
+        case three_kb_control_address: low = 0; high = 1; return true;
+        case three_frequency_address: low = 0; high = 1; return true;
+        case osc1_mix_address: low = 0; high = 10; return true;
+        case osc1_on_address: low = 0; high = 1; return true;
+        case osc2_mix_address: low = 0; high = 10; return true;
+        case osc2_on_address: low = 0; high = 1; return true;
+        case osc3_mix_address: low = 0; high = 10; return true;
+        case osc3_on_address: low = 0; high = 1; return true;
+        case noise_mix_address: low = 0; high = 10; return true;
+        case noise_on_address: low = 0; high = 1; return true;
+        case cutoff_address: low = 20.f * powf(2.f, 9.2288186904958808771943778029266f * 0.0f); high = 20.f * powf(2.f, 9.2288186904958808771943778029266f * 1.0f); return true;
+        case spacing_address: low = -3; high = 3; return true;
+        case resonance_address: low = 0; high = 10; return true;
+        case kb_cont_amount_address: low = 0; high = 10; return true;
+        case mode_address: low = 0; high = 1; return true;
+        case filter_attack_address: low = powf(10.f, -3.0f + 4.0f * 0.0f); high = powf(10.f, -3.0f + 4.0f * 1.0f); return true;
+        case filter_decay_address: low = powf(10.f, -3.0f + 4.0f * 0.0f); high = powf(10.f, -3.0f + 4.0f * 1.0f); return true;
+        case filter_sustain_address: low = 0; high = 10; return true;
+        case filter_release_address: low = powf(10.f, -3.0f + 4.0f * 0.0f); high = powf(10.f, -3.0f + 4.0f * 1.0f); return true;
+        case filter_amount_address: low = -5; high = 5; return true;
+        case volume_attack_address: low = powf(10.f, -3.0f + 4.0f * 0.0f); high = powf(10.f, -3.0f + 4.0f * 1.0f); return true;
+        case volume_decay_address: low = powf(10.f, -3.0f + 4.0f * 0.0f); high = powf(10.f, -3.0f + 4.0f * 1.0f); return true;
+        case volume_sustain_address: low = 0; high = 10; return true;
+        case volume_release_address: low = powf(10.f, -3.0f + 4.0f * 0.0f); high = powf(10.f, -3.0f + 4.0f * 1.0f); return true;
+        case master_volume_address: low = 0; high = 10; return true;
+        case lp_poles_address: low = 0; high = 3; return true;
+        case hp_poles_address: low = 0; high = 3; return true;
+        case filter_circuit_address: low = 0; high = 5; return true;
+        case noise_circuit_address: low = 0; high = 2; return true;
+        case gate_address: low = 0; high = 2; return true;
+        case kb_mode_address: low = 0; high = 3; return true;
+        case osc2_freq_sensitivity_address: low = 0; high = 1; return true;
+        case osc3_freq_sensitivity_address: low = 0; high = 1; return true;
+        case osc2_freq_semitones_address: low = 0; high = 1; return true;
+        case osc3_freq_semitones_address: low = 0; high = 1; return true;
+        case glide_on_address: low = 0; high = 1; return true;
+        case release_on_address: low = 0; high = 1; return true;
+        case osc1_stretch_address: low = 0.98f; high = 1.02f; return true;
+        case osc2_stretch_address: low = 0.98f; high = 1.02f; return true;
+        case osc3_stretch_address: low = 0.98f; high = 1.02f; return true;
+        case drift_amount_address: low = 0; high = 127; return true;
+        case env_mod_address: low = 0; high = 1; return true;
+        default: return false;
+    }
+}
 
 #endif /* FilterDSPKernel_hpp */
