@@ -13,6 +13,7 @@
 		080438EF1BC49FDE00DD6D3C /* VikingFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = 080438DB1BC49F9300DD6D3C /* VikingFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		080438F01BC49FE700DD6D3C /* VikingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080438DC1BC49F9300DD6D3C /* VikingViewController.swift */; };
 		080438FB1BC4A0E000DD6D3C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080438F21BC4A0E000DD6D3C /* AppDelegate.swift */; };
+		B7C41A2E1F0D4A8B9C3E5D01 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C41A2E1F0D4A8B9C3E5D02 /* SceneDelegate.swift */; };
 		080438FC1BC4A0E000DD6D3C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 080438F31BC4A0E000DD6D3C /* Assets.xcassets */; };
 		080438FD1BC4A0E000DD6D3C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 080438F51BC4A0E000DD6D3C /* LaunchScreen.storyboard */; };
 		080439001BC4A0E000DD6D3C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080438FA1BC4A0E000DD6D3C /* ViewController.swift */; };
@@ -127,6 +128,7 @@
 		080438DF1BC49F9300DD6D3C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = VikingFramework/Info.plist; sourceTree = SOURCE_ROOT; };
 		080438E01BC49F9300DD6D3C /* ParameterRamper.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = ParameterRamper.hpp; path = VikingFramework/ParameterRamper.hpp; sourceTree = SOURCE_ROOT; };
 		080438F21BC4A0E000DD6D3C /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = VikingApp/AppDelegate.swift; sourceTree = SOURCE_ROOT; };
+		B7C41A2E1F0D4A8B9C3E5D02 /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = VikingApp/SceneDelegate.swift; sourceTree = SOURCE_ROOT; };
 		080438F31BC4A0E000DD6D3C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = VikingApp/Assets.xcassets; sourceTree = SOURCE_ROOT; };
 		080438F61BC4A0E000DD6D3C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		080438F91BC4A0E000DD6D3C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = VikingApp/Info.plist; sourceTree = SOURCE_ROOT; };
@@ -225,6 +227,7 @@
 			isa = PBXGroup;
 			children = (
 				080438F21BC4A0E000DD6D3C /* AppDelegate.swift */,
+				B7C41A2E1F0D4A8B9C3E5D02 /* SceneDelegate.swift */,
 				080438F31BC4A0E000DD6D3C /* Assets.xcassets */,
 				080438F51BC4A0E000DD6D3C /* LaunchScreen.storyboard */,
 				080438F91BC4A0E000DD6D3C /* Info.plist */,
@@ -559,6 +562,7 @@
 				080439001BC4A0E000DD6D3C /* ViewController.swift in Sources */,
 				0846B34E1BD847AF00E0A540 /* UserManualViewController.swift in Sources */,
 				080438FB1BC4A0E000DD6D3C /* AppDelegate.swift in Sources */,
+				B7C41A2E1F0D4A8B9C3E5D01 /* SceneDelegate.swift in Sources */,
 				91236D8A1B08F66200734C5E /* SimplePlayEngine.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -722,7 +726,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = VikingApp/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
@@ -773,7 +777,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = VikingApp/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -833,7 +837,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = VikingFramework/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
@@ -895,7 +899,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = VikingFramework/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -955,7 +959,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = VikingAppExtension/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
@@ -1006,7 +1010,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = VikingAppExtension/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -1053,7 +1057,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				ONLY_ACTIVE_ARCH = YES;
 				TOOLCHAINS = default;
 			};
@@ -1089,7 +1093,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				TOOLCHAINS = default;
 			};
@@ -1135,7 +1139,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = AUv3Host/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
@@ -1185,7 +1189,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = AUv3Host/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
